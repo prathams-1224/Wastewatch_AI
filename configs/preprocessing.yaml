@@ -1,0 +1,45 @@
+preprocessing:
+  image:
+    target_height: 512
+    target_width: 512
+    channels: 3
+    dtype: "uint8"
+    color_order: "RGB"
+  mask:
+    classes:
+      0: "Background"
+      1: "Leachate pond"
+      2: "Waste pile"
+    ignore_index: 255
+    invalid_pixel_policy: "assign_ignore_255_where_alpha_zero_or_nodata_or_nonfinite"
+    interpolation: "nearest"
+
+normalization:
+  segformer_b0:
+    encoder_family: "mit_b0_imagenet_1k"
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+    scale_range: [0.0, 1.0]
+  unet_resnet34:
+    encoder_family: "resnet34_imagenet_1k"
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+    scale_range: [0.0, 1.0]
+  note: "Both planned pretrained encoders expect ImageNet-1k RGB normalization; training-set streaming channel stats are recorded separately in split_statistics.json."
+
+augmentation:
+  seed: 42
+  training_only: true
+  validation_and_test: "deterministic_no_augmentation"
+  transforms:
+    horizontal_flip_prob: 0.5
+    vertical_flip_prob: 0.5
+    rotate90_prob: 0.5
+    brightness_contrast_limit: 0.12
+    brightness_contrast_prob: 0.4
+    hue_sat_val_shift: [5, 10, 10]
+    color_jitter_prob: 0.3
+  forbidden:
+    - "offline_full_dataset_augmentation"
+    - "continuous_mask_interpolation"
+    - "synthetic_object_cutmix_or_copy_paste"

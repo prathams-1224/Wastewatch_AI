@@ -1,0 +1,33 @@
+splits:
+  seed: 42
+  spatial:
+    target_ratios:
+      train: 0.70
+      validation: 0.15
+      test: 0.15
+    group_by: "leakage_group_id"
+    candidate_trials: 64
+    prioritize_waste_sites: true
+    reserve_multitemporal_test_pairs: true
+    manifest_paths:
+      train: "data/splits/spatial_train.csv"
+      validation: "data/splits/spatial_validation.csv"
+      test: "data/splits/spatial_test.csv"
+  temporal:
+    earlier_years: [2018, 2019, 2020]
+    later_years: [2021, 2022, 2023]
+    earlier_val_fraction: 0.15
+    known_site_paths:
+      train: "data/splits/temporal_known_site_train.csv"
+      validation: "data/splits/temporal_known_site_validation.csv"
+      test: "data/splits/temporal_known_site_test.csv"
+    unseen_site_paths:
+      train: "data/splits/temporal_unseen_site_train.csv"
+      validation: "data/splits/temporal_unseen_site_validation.csv"
+      test: "data/splits/temporal_unseen_site_test.csv"
+  multitemporal_change:
+    source_split: "spatial_test"
+    manifest_path: "data/splits/multitemporal_test_pairs.csv"
+    prefer_grid_aligned: true
+    exclude_reused_imagery: true
+    registration_uncertainty_bands_px: [1, 3, 5]

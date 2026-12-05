@@ -1,0 +1,48 @@
+training_candidates:
+  note: "Candidate configurations for future GPU laptop training; no model selected or trained in Phase 3."
+  models:
+    - name: "unet_resnet34"
+      architecture: "U-Net"
+      encoder: "resnet34"
+      pretrained: "imagenet"
+      num_classes: 3
+      ignore_index: 255
+    - name: "segformer_b0"
+      architecture: "SegFormer"
+      encoder: "mit_b0"
+      pretrained: "imagenet"
+      num_classes: 3
+      ignore_index: 255
+
+  sampling_strategies:
+    - name: "natural"
+      description: "Uniform natural sampling over spatial_train"
+      foreground_target_ratio: null
+    - name: "fg_40_bg_60"
+      description: "Balanced sampling with ~40% foreground-containing and ~60% background-only samples, capped per leakage_group_id"
+      foreground_target_ratio: 0.40
+      max_group_oversample_factor: 3.0
+    - name: "fg_50_bg_50"
+      description: "Balanced sampling with ~50% foreground-containing and ~50% background-only samples, capped per leakage_group_id"
+      foreground_target_ratio: 0.50
+      max_group_oversample_factor: 3.0
+
+  loss_candidates:
+    - name: "ce_baseline"
+      type: "CrossEntropyLoss"
+      ignore_index: 255
+    - name: "ce_class_weighted"
+      type: "CrossEntropyLoss"
+      weight_policy: "capped_sqrt_inverse_frequency_from_spatial_train_only"
+      max_class_weight: 10.0
+      ignore_index: 255
+    - name: "ce_plus_foreground_dice"
+      type: "CompositeCEAndDice"
+      ce_weight: 0.5
+      dice_weight: 0.5
+      foreground_classes: [1, 2]
+      ignore_index: 255
+    - name: "focal_ablation"
+      type: "FocalLoss"
+      gamma: 2.0
+      ignore_index: 255

@@ -1,0 +1,21 @@
+evaluation:
+  primary_metrics:
+    - "waste_iou"
+    - "waste_f1"
+    - "leachate_iou"
+    - "leachate_f1"
+    - "foreground_miou"
+    - "per_class_precision"
+    - "per_class_recall"
+  secondary_metrics:
+    - "all_class_miou"
+    - "overall_pixel_accuracy"
+    - "confusion_matrix"
+    - "background_fpr"
+    - "background_only_fp_area_m2"
+    - "stratified_by_site"
+    - "stratified_by_year"
+    - "stratified_by_pixel_spacing"
+    - "stratified_by_object_size"
+  absent_class_policy: "Compute IoU/Dice over dataset-level aggregated confusion matrix; return NaN (not 1.0) for individual samples where both GT and prediction have zero pixels for a class."
+  zero_prediction_precision_policy: "Return NaN/None when TP + FP == 0 rather than fabricating precision=0 or 1."

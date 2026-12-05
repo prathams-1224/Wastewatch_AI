@@ -1,0 +1,8 @@
+# Portable ML dependencies (install PyTorch/Torchvision separately for target CPU or CUDA)
+-r requirements-audit.txt
+transformers==5.26.0
+segmentation-models-pytorch==0.6.0
+safetensors==0.8.0
+timm==1.0.31
+huggingface-hub==2.6.0
+tokenizers==0.23.3

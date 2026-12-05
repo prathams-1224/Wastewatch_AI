@@ -1,0 +1,70 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*
+*secret*
+
+# Raw and generated datasets (restricted data protection)
+data/raw/
+data/interim/
+data/processed/
+data/metadata/
+data/splits/
+
+# Imagery, annotations, and dataset archives
+*.tif
+*.tiff
+*_gtFine_color.png
+*_gtFine_instanceIds.png
+*_gtFine_labelIds.png
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# Model checkpoints and exported weights
+models/checkpoints/
+models/exported/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+
+# Reports and notebook checkpoints
+reports/
+.ipynb_checkpoints/
+
+# Python caches and test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node.js and frontend build artifacts
+node_modules/
+dist/
+build/
+.next/
+out/
+
+# OS and temporary files
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db

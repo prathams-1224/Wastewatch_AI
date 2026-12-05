@@ -1,0 +1,43 @@
+dataset:
+  name: "WastePNOA"
+  access_status: "authorized_researcher_access"
+  license_policy: "Restricted academic/research access; do not redistribute or upload raw imagery or annotations."
+  official_info_url: "https://m4d.iti.gr/wastepnoa-dataset/"
+  official_paper_url: "https://www.mdpi.com/2072-4292/18/22/4003"
+  official_repo_url: "https://github.com/GeorgeTsio/WastePNOA"
+
+paths:
+  root: "data/raw/wastepnoa"
+  readme: "data/raw/wastepnoa/README.txt"
+  annotations_dir: "data/raw/wastepnoa/annotations/annotations"
+  year_dirs:
+    2018: "data/raw/wastepnoa/2018/2018"
+    2019: "data/raw/wastepnoa/2019/2019"
+    2020: "data/raw/wastepnoa/2020/2020"
+    2021: "data/raw/wastepnoa/2021/2021"
+    2022: "data/raw/wastepnoa/2022/2022"
+    2023: "data/raw/wastepnoa/2023/2023"
+
+format:
+  image_extension: ".tif"
+  image_filename_convention: "<year>_landfill_<landfill_id>_polygon_<polygon_id>_tile_<tile_id>.tif"
+  image_filename_regex: "^(?P<year>\\d{4})_landfill_(?P<landfill_id>\\d+)_polygon_(?P<polygon_id>\\d+)_tile_(?P<tile_id>\\d+)\\.tif$"
+  planned_image_dimensions:
+    width: 512
+    height: 512
+    note: "Sample inspection finding; full dataset dimensions and channels will be verified in Phase 1."
+  crs_note: "Sample TIFFs use EPSG:4326 with variable physical ground pixel spacing; do not assume fixed physical resolution across all images."
+  annotation_suffixes:
+    semantic_mask: "_gtFine_labelIds.png"
+    instance_mask: "_gtFine_instanceIds.png"
+    color_visualization: "_gtFine_color.png"
+
+classes:
+  0: "Background"
+  1: "Leachate pond"
+  2: "Waste pile"
+
+annotation_policy:
+  background_only_rule: "Image patches without foreground annotation files in annotations_dir are background-only samples."
+  verification_required: true
+  verification_note: "Apply background-only rule only after Phase 1 verifies that the shared annotation archive is complete and image-to-annotation matching is intact; never classify missing or corrupt files as background."

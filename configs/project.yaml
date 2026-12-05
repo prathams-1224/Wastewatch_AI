@@ -1,0 +1,40 @@
+project:
+  name: "WasteWatch AI"
+  title: "AI-Based Illegal Waste Dump Site Detection Using Historical Multitemporal Remote Sensing Imagery"
+  study_region: "Spain"
+  historical_period:
+    start_year: 2018
+    end_year: 2023
+    selected_years: [2018, 2019, 2020, 2021, 2022, 2023]
+  real_time_monitoring: false
+  reproducibility:
+    seed: 42
+    deterministic_algorithms: true
+
+paths:
+  data_raw: "data/raw"
+  data_interim: "data/interim"
+  data_processed: "data/processed"
+  data_metadata: "data/metadata"
+  data_splits: "data/splits"
+  regulatory_raw: "data/raw/regulatory"
+  models_checkpoints: "models/checkpoints"
+  models_exported: "models/exported"
+  reports: "reports"
+
+evaluation:
+  spatial_generalization:
+    description: "Geographically independent model evaluation preventing overlapping patches or repeated observations of the same physical site from leaking into test splits."
+    leakage_prevention: "Group by physical site footprint / spatial cluster verified via raster footprints, not filename identifiers alone."
+    status: "planned"
+  temporal_generalization:
+    description: "Temporal generalization evaluation testing model performance on unseen acquisition years."
+    status: "planned"
+  multitemporal_change_analysis:
+    description: "Geographically aligned historical waste-area change analysis across verified overlapping raster footprints."
+    area_calculation_policy: "Compute physical area only in an appropriate projected metric CRS, never directly in square degrees (EPSG:4326)."
+    status: "planned"
+
+regulatory_investigation:
+  separate_from_visual_detection: true
+  policy: "Waste presence and legal status are separate concepts; illegality must not be inferred solely from image appearance."

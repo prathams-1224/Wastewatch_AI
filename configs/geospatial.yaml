@@ -1,0 +1,47 @@
+geospatial:
+  crs:
+    storage_crs: "EPSG:4326"
+    area_calculation: "geodesic_wgs84"
+    metric_projection_policy: "local_utm_from_centroid"
+  spain_bounds:
+    lon_min: -19.0
+    lon_max: 5.0
+    lat_min: 27.0
+    lat_max: 44.5
+
+clustering:
+  distance_thresholds_m: [500.0, 1500.0, 3000.0]
+  primary_physical_site_threshold_m: 1500.0
+  leakage_group_policy: "connected_components_of_overlaps_and_physical_sites_and_landfill_ids"
+  note: "All related observations (same landfill_id, overlapping footprints, or same physical site) remain in the same conservative leakage-prevention group."
+
+temporal_correspondence:
+  tolerances:
+    crs_exact_match: true
+    affine_scale_abs_tol: 1.0e-12
+    affine_origin_abs_tol: 1.0e-9
+    affine_rotation_abs_tol: 1.0e-12
+    pixel_spacing_rel_tol: 0.01
+    min_exact_iou: 0.999
+    min_partial_iou: 0.01
+  resampling:
+    imagery_interpolation: "bilinear"
+    mask_interpolation: "nearest"
+
+registration_pilot:
+  sample_size: 36
+  seed: 42
+  feature_detector: "ORB"
+  max_features: 1500
+  ransac_reproj_threshold_px: 3.0
+  min_inliers_for_reliable: 12
+
+mosaicking_pilot:
+  max_sites: 3
+  overlap_policy: "deterministic_tile_id_order_with_conflict_tracking"
+
+regulatory:
+  miteco_landfills_url: "https://www.mapama.gob.es/app/descargas/descargafichero.aspx?f=vertederos-residuos.zip"
+  local_regulatory_dir: "data/raw/regulatory"
+  match_search_radius_m: 5000.0
+  pilot_site_count: 10
