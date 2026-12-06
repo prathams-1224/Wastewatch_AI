@@ -20,7 +20,7 @@ data/splits/
 data/processed/*
 !data/processed/historical_change/
 data/processed/historical_change/*
-!data/processed/historical_change/historical_change_records.parquet
+
 !data/processed/historical_change/historical_change_features.geojson
 
 # Imagery, annotations, and dataset archives
@@ -45,7 +45,7 @@ models/checkpoints/*/*
 !models/checkpoints/*/training_log.json
 models/exported/
 *.pt
-!models/checkpoints/*/best_checkpoint.pt
+
 *.pth
 *.ckpt
 *.onnx
@@ -105,7 +105,6 @@ reports/phase4d/temporal_unseen_site/plots/*
 !reports/phase4d/temporal_unseen_site/plots/*.png
 !reports/phase4e/
 reports/phase4e/*
-!reports/phase4e/*.json
 !reports/phase4e/*.csv
 !reports/phase4e/*.md
 !reports/phase4e/*.png
@@ -145,3 +144,11 @@ out/
 *~
 .DS_Store
 Thumbs.db
+/models/checkpoints/
+/models/exported/
+/reports/
+/data/raw/
+/data/interim/
+/data/processed/
+/data/metadata/
+/data/splits/

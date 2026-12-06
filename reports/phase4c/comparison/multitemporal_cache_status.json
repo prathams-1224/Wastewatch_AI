@@ -1,8 +1,0 @@
-{
-  "multitemporal_pairs_total": 747,
-  "unique_samples_cached": 1494,
-  "segformer_masks_saved": 1494,
-  "unet_masks_saved": 1494,
-  "manifest_path": "data/interim/multitemporal_predictions/multitemporal_prediction_manifest.parquet",
-  "lossless_format": "uint8 PNG with 0=Background, 1=Leachate, 2=Waste, 255=Invalid/Ignore"
-}
