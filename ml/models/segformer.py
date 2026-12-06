@@ -19,25 +19,43 @@ class SegFormerB0Segmentor(nn.Module):
         ignore_index: int = 255,
         pretrained: bool = False,
         pretrained_checkpoint: str = "nvidia/mit-b0",
+        pretrained_revision: str | None = None,
+        local_files_only: bool = False,
         id2label: dict[int, str] | None = None,
         label2id: dict[str, int] | None = None,
         align_corners: bool = False,
     ) -> None:
         super().__init__()
         self.num_classes = num_classes
+        self.pretrained = bool(pretrained)
         self.align_corners = align_corners
         self.id2label = id2label or {0: "Background", 1: "Leachate pond", 2: "Waste pile"}
         self.label2id = label2id or {v: k for k, v in self.id2label.items()}
+        self.loading_info: dict[str, list[Any]] | None = None
 
         if pretrained:
-            self.model = SegformerForSemanticSegmentation.from_pretrained(
+            kwargs: dict[str, Any] = {
+                "num_labels": num_classes,
+                "id2label": self.id2label,
+                "label2id": self.label2id,
+                "semantic_loss_ignore_index": ignore_index,
+                "ignore_mismatched_sizes": True,
+                "output_loading_info": True,
+                "local_files_only": local_files_only,
+                "use_kernels": False,
+            }
+            if pretrained_revision:
+                kwargs["revision"] = pretrained_revision
+            self.model, raw_info = SegformerForSemanticSegmentation.from_pretrained(
                 pretrained_checkpoint,
-                num_labels=num_classes,
-                id2label=self.id2label,
-                label2id=self.label2id,
-                semantic_loss_ignore_index=ignore_index,
-                ignore_mismatched_sizes=True,
+                **kwargs,
             )
+            self.loading_info = {
+                "missing_keys": sorted(raw_info.get("missing_keys", [])),
+                "unexpected_keys": sorted(raw_info.get("unexpected_keys", [])),
+                "mismatched_keys": list(raw_info.get("mismatched_keys", [])),
+                "error_msgs": list(raw_info.get("error_msgs", [])),
+            }
         else:
             # Official MiT-B0 architecture configuration
             cfg = SegformerConfig(

@@ -48,6 +48,7 @@ def main() -> None:
     model, model_cfg = build_model(
         WORKSPACE_ROOT / exp_cfg["model_config"],
         pretrained=bool(exp_cfg.get("pretrained", False)),
+        local_files_only=bool(exp_cfg.get("local_files_only", False)),
     )
     norm = model_cfg["normalization"]
     target_size = tuple(exp_cfg["input_size"]) if exp_cfg.get("input_size") else None
@@ -70,12 +71,39 @@ def main() -> None:
     )
 
     tr_cfg = exp_cfg["training"]
-    train_loader = DataLoader(train_ds, batch_size=int(tr_cfg["batch_size"]), sampler=sampler, num_workers=int(tr_cfg.get("num_workers", 0)))
-    val_loader = DataLoader(val_ds, batch_size=int(tr_cfg["batch_size"]), shuffle=False, num_workers=int(tr_cfg.get("num_workers", 0)))
+    nw = int(tr_cfg.get("num_workers", 0))
+    pin_mem = bool(tr_cfg.get("pin_memory", device.type == "cuda"))
+    dl_kwargs: dict = {"num_workers": nw, "pin_memory": pin_mem}
+    if nw > 0:
+        if tr_cfg.get("persistent_workers") is not None:
+            dl_kwargs["persistent_workers"] = bool(tr_cfg["persistent_workers"])
+        if tr_cfg.get("prefetch_factor") is not None:
+            dl_kwargs["prefetch_factor"] = int(tr_cfg["prefetch_factor"])
+
+    train_loader = DataLoader(train_ds, batch_size=int(tr_cfg["batch_size"]), sampler=sampler, **dl_kwargs)
+    val_loader = DataLoader(val_ds, batch_size=int(tr_cfg["batch_size"]), shuffle=False, **dl_kwargs)
 
     criterion = build_loss(exp_cfg["loss"])
     opt_cfg = exp_cfg["optimizer"]
-    optimizer = torch.optim.AdamW(model.parameters(), lr=float(opt_cfg["lr"]), weight_decay=float(opt_cfg["weight_decay"]))
+    base_lr = float(opt_cfg["lr"])
+    wd = float(opt_cfg["weight_decay"])
+    enc_lr = opt_cfg.get("encoder_lr")
+    dec_lr = opt_cfg.get("decoder_lr")
+    if enc_lr is not None and dec_lr is not None and hasattr(model, "model"):
+        if model_cfg["name"] == "segformer_b0":
+            enc_params = list(model.model.segformer.parameters())
+            dec_params = list(model.model.decode_head.parameters())
+        elif model_cfg["name"] == "unet_resnet34":
+            enc_params = list(model.model.encoder.parameters())
+            dec_params = list(model.model.decoder.parameters()) + list(model.model.segmentation_head.parameters())
+        else:
+            enc_params, dec_params = list(model.parameters()), []
+        param_groups = [{"params": enc_params, "lr": float(enc_lr)}]
+        if dec_params:
+            param_groups.append({"params": dec_params, "lr": float(dec_lr)})
+        optimizer = torch.optim.AdamW(param_groups, lr=base_lr, weight_decay=wd)
+    else:
+        optimizer = torch.optim.AdamW(model.parameters(), lr=base_lr, weight_decay=wd)
     total_steps = max(1, (len(train_loader) // int(tr_cfg.get("grad_accum_steps", 1))) * int(tr_cfg["max_epochs"]))
     scheduler = build_warmup_cosine_scheduler(optimizer, total_steps, float(exp_cfg.get("scheduler", {}).get("warmup_ratio", 0.05)))
 

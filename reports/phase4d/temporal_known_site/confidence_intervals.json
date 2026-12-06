@@ -1,0 +1,224 @@
+{
+  "overall_all_124_groups": {
+    "resampling_unit": "leakage_group_id",
+    "num_independent_groups": 124,
+    "n_replicates": 2000,
+    "seed": 42,
+    "metrics": {
+      "foreground_miou": {
+        "mean": 0.5769509100745293,
+        "ci_95_low": 0.5285086466396304,
+        "ci_95_high": 0.6262235826830386,
+        "valid_replicates": 2000
+      },
+      "all_class_miou": {
+        "mean": 0.7160907149516659,
+        "ci_95_low": 0.6834860786363075,
+        "ci_95_high": 0.7491982488122726,
+        "valid_replicates": 2000
+      },
+      "overall_pixel_accuracy": {
+        "mean": 0.994380022917036,
+        "ci_95_low": 0.9930304463269961,
+        "ci_95_high": 0.9955251717982967,
+        "valid_replicates": 2000
+      },
+      "waste_iou": {
+        "mean": 0.5045794660209577,
+        "ci_95_low": 0.43408067163018954,
+        "ci_95_high": 0.5701044462226192,
+        "valid_replicates": 2000
+      },
+      "waste_f1": {
+        "mean": 0.6700263467807838,
+        "ci_95_low": 0.6053783156272637,
+        "ci_95_high": 0.7261993861234017,
+        "valid_replicates": 2000
+      },
+      "waste_precision": {
+        "mean": 0.7575121726434877,
+        "ci_95_low": 0.6922552639082616,
+        "ci_95_high": 0.8089599498272098,
+        "valid_replicates": 2000
+      },
+      "waste_recall": {
+        "mean": 0.6023787676413191,
+        "ci_95_low": 0.5123128149167332,
+        "ci_95_high": 0.6828751417227896,
+        "valid_replicates": 2000
+      },
+      "leachate_iou": {
+        "mean": 0.6493223541281007,
+        "ci_95_low": 0.5720478481173674,
+        "ci_95_high": 0.7201843714588214,
+        "valid_replicates": 2000
+      },
+      "leachate_f1": {
+        "mean": 0.7867274212854652,
+        "ci_95_low": 0.7277740909392093,
+        "ci_95_high": 0.837333931101936,
+        "valid_replicates": 2000
+      },
+      "leachate_precision": {
+        "mean": 0.9537690557339329,
+        "ci_95_low": 0.9252978306031227,
+        "ci_95_high": 0.9732839755606331,
+        "valid_replicates": 2000
+      },
+      "leachate_recall": {
+        "mean": 0.6703444953936084,
+        "ci_95_low": 0.5924103144729758,
+        "ci_95_high": 0.7425853168590323,
+        "valid_replicates": 2000
+      }
+    }
+  },
+  "train_observed_location_105_groups": {
+    "resampling_unit": "leakage_group_id",
+    "num_independent_groups": 105,
+    "n_replicates": 2000,
+    "seed": 42,
+    "metrics": {
+      "foreground_miou": {
+        "mean": 0.5895241507029189,
+        "ci_95_low": 0.5367005402981775,
+        "ci_95_high": 0.6375674702809853,
+        "valid_replicates": 2000
+      },
+      "all_class_miou": {
+        "mean": 0.7243715582854265,
+        "ci_95_low": 0.6887411230344954,
+        "ci_95_high": 0.7565982304679558,
+        "valid_replicates": 2000
+      },
+      "overall_pixel_accuracy": {
+        "mean": 0.9940828682567574,
+        "ci_95_low": 0.9925343810193729,
+        "ci_95_high": 0.9953901783633674,
+        "valid_replicates": 2000
+      },
+      "waste_iou": {
+        "mean": 0.5194899074220323,
+        "ci_95_low": 0.43916005159881993,
+        "ci_95_high": 0.5889934941143325,
+        "valid_replicates": 2000
+      },
+      "waste_f1": {
+        "mean": 0.6829141079783628,
+        "ci_95_low": 0.6103005024284549,
+        "ci_95_high": 0.7413416055909544,
+        "valid_replicates": 2000
+      },
+      "waste_precision": {
+        "mean": 0.7881664049010222,
+        "ci_95_low": 0.740307105632871,
+        "ci_95_high": 0.8290432905606282,
+        "valid_replicates": 2000
+      },
+      "waste_recall": {
+        "mean": 0.604243790526515,
+        "ci_95_low": 0.5052831376920555,
+        "ci_95_high": 0.692838837479526,
+        "valid_replicates": 2000
+      },
+      "leachate_iou": {
+        "mean": 0.6595583939838054,
+        "ci_95_low": 0.5805458954503031,
+        "ci_95_high": 0.73439001509131,
+        "valid_replicates": 2000
+      },
+      "leachate_f1": {
+        "mean": 0.7941626162952101,
+        "ci_95_low": 0.7346144102741915,
+        "ci_95_high": 0.8468568299992678,
+        "valid_replicates": 2000
+      },
+      "leachate_precision": {
+        "mean": 0.9583886756363537,
+        "ci_95_low": 0.9311828219415168,
+        "ci_95_high": 0.9771408133088759,
+        "valid_replicates": 2000
+      },
+      "leachate_recall": {
+        "mean": 0.6789245936435416,
+        "ci_95_low": 0.5978274207649723,
+        "ci_95_high": 0.7532403129829486,
+        "valid_replicates": 2000
+      }
+    }
+  },
+  "validation_only_location_19_groups": {
+    "resampling_unit": "leakage_group_id",
+    "num_independent_groups": 19,
+    "n_replicates": 2000,
+    "seed": 42,
+    "metrics": {
+      "foreground_miou": {
+        "mean": 0.4618021558918078,
+        "ci_95_low": 0.28380979642950965,
+        "ci_95_high": 0.6794300592862993,
+        "valid_replicates": 2000
+      },
+      "all_class_miou": {
+        "mean": 0.6397780091533359,
+        "ci_95_low": 0.5204533350591115,
+        "ci_95_high": 0.7854515155886836,
+        "valid_replicates": 2000
+      },
+      "overall_pixel_accuracy": {
+        "mean": 0.9957086126661772,
+        "ci_95_low": 0.9929251038844905,
+        "ci_95_high": 0.998028687805506,
+        "valid_replicates": 2000
+      },
+      "waste_iou": {
+        "mean": 0.40246152979444216,
+        "ci_95_low": 0.23601837539997655,
+        "ci_95_high": 0.5859096015534861,
+        "valid_replicates": 2000
+      },
+      "waste_f1": {
+        "mean": 0.5682028354489983,
+        "ci_95_low": 0.38190107865253453,
+        "ci_95_high": 0.7388940678289626,
+        "valid_replicates": 2000
+      },
+      "waste_precision": {
+        "mean": 0.569511722329152,
+        "ci_95_low": 0.33953993118554787,
+        "ci_95_high": 0.793290618201165,
+        "valid_replicates": 2000
+      },
+      "waste_recall": {
+        "mean": 0.5901378564060964,
+        "ci_95_low": 0.35287334691508593,
+        "ci_95_high": 0.7894077970284763,
+        "valid_replicates": 2000
+      },
+      "leachate_iou": {
+        "mean": 0.5211427819891734,
+        "ci_95_low": 0.27579285006244064,
+        "ci_95_high": 0.791781190344235,
+        "valid_replicates": 2000
+      },
+      "leachate_f1": {
+        "mean": 0.6752381504855417,
+        "ci_95_low": 0.4323469126583927,
+        "ci_95_high": 0.8837921879908573,
+        "valid_replicates": 2000
+      },
+      "leachate_precision": {
+        "mean": 0.8813514917907587,
+        "ci_95_low": 0.7483903784065864,
+        "ci_95_high": 0.9827663933667887,
+        "valid_replicates": 2000
+      },
+      "leachate_recall": {
+        "mean": 0.5563214089156374,
+        "ci_95_low": 0.29474107186577364,
+        "ci_95_high": 0.8076032767144662,
+        "valid_replicates": 2000
+      }
+    }
+  }
+}

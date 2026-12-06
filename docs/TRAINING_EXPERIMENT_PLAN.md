@@ -1,14 +1,14 @@
 # GPU Training Experiment Plan
 
-## Staged Experiment Sequence (To Run on GPU Laptop Only)
-1. **GPU Compatibility & Memory Smoke Test:** Run `ml/scripts/audit_training_hardware.py` and a 2-step `512x512` forward/backward test.
-2. **Small-Subset Overfitting Test:** Overfit 8–16 foreground samples to verify pipeline learnability.
-3. **SegFormer-B0 Initial Spatial Experiment (`configs/training/spatial_segformer.yaml`):** `512x512`, `fg_40_bg_60`, `ce_plus_foreground_dice` (`0.5/0.5`), `AdamW` (`lr=6e-5`), up to 40 epochs, early stopping patience 8 on `val_foreground_miou`.
-4. **U-Net ResNet34 Initial Spatial Experiment (`configs/training/spatial_unet.yaml`):** Same frozen spatial splits and loss, `AdamW` (`lr=1e-4`).
-5. **Bounded Sampling & Loss Ablations:** Compare `natural` vs `fg_40_bg_60` vs `fg_50_bg_50` and `ce_baseline`, `ce_class_weighted`, `ce_plus_foreground_dice`, `focal_ablation` on `spatial_validation.csv`.
-6. **Validation-Based Architecture Selection:** Select best model using `spatial_validation.csv` only (never `spatial_test.csv`).
-7. **Temporal Generalization Experiments:** Train and report `temporal_known_site` (explicitly non-independent) and `temporal_unseen_site` separately.
-8. **Final Held-Out Evaluation:** Single evaluation on `spatial_test.csv` and `multitemporal_test_pairs.csv`.
+## Staged Experiment Sequence (GPU Laptop Execution Tracker)
+1. **GPU Compatibility & Memory Smoke Test (`Completed` — Phase 4B.0 & 4B.2):** `RTX 4060 Laptop GPU` (`8 GB` VRAM, CUDA `12.6`) verified; both architectures passed `512x512` real-data GPU smoke tests.
+2. **Pretrained Weights & GPU Benchmarking (`Completed` — Phase 4C.1 & 4C.2):** Cached `nvidia/mit-b0` and `smp-hub/resnet34.imagenet`; benchmarked `batch_size=8, grad_accum_steps=2`, `num_workers=0, pin_memory=true`, differential AdamW LRs.
+3. **SegFormer-B0 Spatial Experiment (`Completed` — Phase 4C.3, `configs/training/spatial_segformer_pretrained_recommended.yaml`):** Pilot passed (`9/9`); full run completed `19` epochs (early stop), best `val_foreground_miou = 0.538772` at Epoch 10 (`models/checkpoints/segformer_b0/best_checkpoint.pt`).
+4. **U-Net ResNet34 Spatial Experiment (`Completed` — Phase 4C.4, `configs/training/spatial_unet_pretrained_recommended.yaml`):** Pilot passed (`9/9`); full run completed `11` epochs (early stop), best `val_foreground_miou = 0.480057` at Epoch 2 (`models/checkpoints/unet_resnet34/best_checkpoint.pt`).
+5. **Bounded Sampling & Loss Ablations (`Pending`):** Optional ablations on `spatial_validation.csv` only.
+6. **Validation-Based Architecture Selection (`Pending`):** Compare frozen checkpoints on `spatial_validation.csv` only (`SegFormer-B0: 0.5388` vs `U-Net ResNet34: 0.4801`).
+7. **Temporal Generalization Experiments (`Pending`):** Train and report `temporal_known_site` and `temporal_unseen_site` separately.
+8. **Final Held-Out Evaluation (`Pending` — `spatial_test.csv` Untouched):** Single evaluation on `spatial_test.csv` and `multitemporal_test_pairs.csv`.
 
 ## Historical & Regulatory Scope Limitations
 - Only `8` Tier A held-out historical pairs are currently verified; bounded registration expansion on held-out pairs is planned without using model predictions to cherry-pick favorable cases.

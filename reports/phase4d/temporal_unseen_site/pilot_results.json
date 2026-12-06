@@ -1,0 +1,142 @@
+{
+  "pilot_passed": true,
+  "gates": {
+    "1_split_integrity_passed": "PASS",
+    "2_all_training_samples_loaded": "PASS",
+    "3_all_validation_samples_loaded": "PASS",
+    "4_pretrained_encoder_weights_loaded": "PASS",
+    "5_three_class_output_shape_correct": "PASS",
+    "6_all_losses_finite": "PASS",
+    "7_gradients_finite": "PASS",
+    "8_optimizer_updates_parameters": "PASS",
+    "9_checkpoint_save_and_restore": "PASS",
+    "10_validation_inference_succeeded": "PASS",
+    "11_no_cuda_oom": "PASS",
+    "12_no_temporal_test_data_access": "PASS"
+  },
+  "stage1_preflight": {
+    "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_vram_mib": 8187.5,
+    "split_audit_passed": true,
+    "train_samples": 4298,
+    "val_samples": 985,
+    "encoder_max_diff_vs_scratch": 15.108816,
+    "decode_head_trainable_params": 395523,
+    "pretrained_checkpoint": "nvidia/mit-b0",
+    "pretrained_revision": "80983a413c30d36a39c20203974ae7807835e2b4",
+    "no_test_split_loaded": true
+  },
+  "train_samples": 4298,
+  "val_samples": 985,
+  "max_weight_delta": 0.974688,
+  "checkpoint_max_abs_diff": 0.0,
+  "epoch_metrics": {
+    "epoch": 0,
+    "global_step": 269,
+    "train_loss": 0.712214,
+    "val_loss": 0.243663,
+    "val_foreground_miou": 0.334525,
+    "val_background_iou": 0.9792391321616137,
+    "val_leachate_iou": 0.4483580405727046,
+    "val_waste_iou": 0.22069109684706772,
+    "val_leachate_precision": 0.46704135881605435,
+    "val_leachate_recall": 0.9180861837660391,
+    "val_waste_precision": 0.2639040015448399,
+    "val_waste_recall": 0.5740647679788872,
+    "encoder_lr": 3.011152416356877e-05,
+    "decoder_lr": 0.00015055762081784383,
+    "epoch_duration_sec": 311.23,
+    "train_samples_per_sec": 17.23,
+    "peak_allocated_vram_mib": 2306.78,
+    "peak_reserved_vram_mib": 2812.0,
+    "gpu_utilization_pct": 36.0,
+    "early_stopping_counter": 0
+  },
+  "val_metrics": {
+    "overall_pixel_accuracy": 0.9794085461189806,
+    "all_class_miou": 0.5494294231937954,
+    "foreground_miou": 0.33452456870988617,
+    "per_class": {
+      "background": {
+        "support_pixels": 254921482,
+        "tp": 250498285,
+        "fp": 887622,
+        "fn": 4423197,
+        "iou": 0.9792391321616137,
+        "f1_dice": 0.9895106824127349,
+        "precision": 0.9964690860733096,
+        "recall": 0.9826487867350465
+      },
+      "leachate": {
+        "support_pixels": 1447558,
+        "tp": 1328983,
+        "fp": 1516553,
+        "fn": 118575,
+        "iou": 0.4483580405727046,
+        "f1_dice": 0.6191259730161977,
+        "precision": 0.46704135881605435,
+        "recall": 0.9180861837660391
+      },
+      "waste": {
+        "support_pixels": 1818800,
+        "tp": 1044109,
+        "fp": 2912288,
+        "fn": 774691,
+        "iou": 0.22069109684706772,
+        "f1_dice": 0.36158385592733894,
+        "precision": 0.2639040015448399,
+        "recall": 0.5740647679788872
+      }
+    },
+    "confusion_matrix": [
+      [
+        250498285,
+        1516323,
+        2906874
+      ],
+      [
+        113161,
+        1328983,
+        5414
+      ],
+      [
+        774461,
+        230,
+        1044109
+      ]
+    ],
+    "val_loss": 0.243663,
+    "ignored_pixels": 24000,
+    "background_only_samples": 833,
+    "background_only_fp_pixels": 3325251,
+    "per_group_foreground_miou": {
+      "LKG_0099": 0.0,
+      "LKG_0089": 0.26896349803103237,
+      "LKG_0084": null,
+      "LKG_0060": 0.07947481159101502,
+      "LKG_0001": 0.17500522810391334,
+      "LKG_0082": 0.5866901177739179,
+      "LKG_0035": 0.24123930495888168,
+      "LKG_0032": 0.5378217885863146,
+      "LKG_0028": 0.36559661848333297,
+      "LKG_0017": 0.0,
+      "LKG_0034": null,
+      "LKG_0070": 0.5315536068549339,
+      "LKG_0045": null,
+      "LKG_0049": null,
+      "LKG_0031": 0.23191439162813188,
+      "LKG_0040": 0.25855164523001656,
+      "LKG_0015": 0.22905072827011863,
+      "LKG_0027": null,
+      "LKG_0057": 0.12700717082398486,
+      "LKG_0053": 0.16979823616433795,
+      "LKG_0077": 0.0,
+      "LKG_0012": 0.36784034725966663
+    },
+    "per_year_foreground_miou": {
+      "2018": 0.1649337066691306,
+      "2019": 0.5081914335795861,
+      "2020": 0.18075936061555054
+    }
+  }
+}

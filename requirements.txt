@@ -1,0 +1,2 @@
+# Default core ML & geospatial dependencies (install GPU or CPU PyTorch via requirements-ml-cuda.txt or requirements-ml-cpu.txt)
+-r requirements-ml.txt

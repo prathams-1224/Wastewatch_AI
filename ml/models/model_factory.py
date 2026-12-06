@@ -21,7 +21,8 @@ def count_parameters(model: nn.Module) -> dict[str, int]:
 
 def build_model(
     model_config_path: str | Path | dict[str, Any],
-    pretrained: bool = False,
+    pretrained: bool | None = None,
+    local_files_only: bool = False,
 ) -> tuple[nn.Module, dict[str, Any]]:
     """Instantiate SegFormer-B0 or U-Net ResNet34 from YAML config."""
     if isinstance(model_config_path, dict):
@@ -34,6 +35,7 @@ def build_model(
     name = mcfg["name"]
     num_classes = int(mcfg.get("num_classes", 3))
     ignore_index = int(mcfg.get("ignore_index", 255))
+    use_pretrained = bool(mcfg.get("pretrained", False)) if pretrained is None else bool(pretrained)
 
     if name == "segformer_b0":
         id2label = {int(k): v for k, v in mcfg.get("id2label", {0: "Background", 1: "Leachate pond", 2: "Waste pile"}).items()}
@@ -41,8 +43,10 @@ def build_model(
         model: nn.Module = SegFormerB0Segmentor(
             num_classes=num_classes,
             ignore_index=ignore_index,
-            pretrained=pretrained,
+            pretrained=use_pretrained,
             pretrained_checkpoint=mcfg.get("pretrained_checkpoint", "nvidia/mit-b0"),
+            pretrained_revision=mcfg.get("pretrained_revision"),
+            local_files_only=local_files_only,
             id2label=id2label,
             label2id=label2id,
             align_corners=bool(mcfg.get("align_corners", False)),
@@ -51,8 +55,9 @@ def build_model(
         model = UNetResNet34Segmentor(
             num_classes=num_classes,
             in_channels=int(mcfg.get("in_channels", 3)),
-            pretrained=pretrained,
+            pretrained=use_pretrained,
             encoder_weights=mcfg.get("encoder_weights", "imagenet"),
+            local_files_only=local_files_only,
         )
     else:
         raise ValueError(f"Unsupported model name: {name}")

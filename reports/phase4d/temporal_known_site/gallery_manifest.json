@@ -1,0 +1,40 @@
+{
+  "total_images": 21,
+  "categories": {
+    "correct_waste": [
+      "reports/phase4d/temporal_known_site/galleries/correct_waste_01_2022_landfill_76_polygon_1_tile_0021.png",
+      "reports/phase4d/temporal_known_site/galleries/correct_waste_02_2022_landfill_76_polygon_1_tile_0046.png",
+      "reports/phase4d/temporal_known_site/galleries/correct_waste_03_2022_landfill_82_polygon_1_tile_0024.png"
+    ],
+    "fp_waste": [
+      "reports/phase4d/temporal_known_site/galleries/fp_waste_01_2021_landfill_6_polygon_3_tile_0026.png",
+      "reports/phase4d/temporal_known_site/galleries/fp_waste_02_2021_landfill_53_polygon_1_tile_0036.png",
+      "reports/phase4d/temporal_known_site/galleries/fp_waste_03_2023_landfill_113_polygon_1_tile_0014.png"
+    ],
+    "missed_waste": [
+      "reports/phase4d/temporal_known_site/galleries/missed_waste_01_2022_landfill_78_polygon_1_tile_0048.png",
+      "reports/phase4d/temporal_known_site/galleries/missed_waste_02_2021_landfill_55_polygon_1_tile_0013.png",
+      "reports/phase4d/temporal_known_site/galleries/missed_waste_03_2022_landfill_66_polygon_1_tile_0036.png"
+    ],
+    "mixed_foreground": [
+      "reports/phase4d/temporal_known_site/galleries/mixed_foreground_01_2021_landfill_50_polygon_1_tile_0046.png",
+      "reports/phase4d/temporal_known_site/galleries/mixed_foreground_02_2023_landfill_99_polygon_1_tile_0015.png",
+      "reports/phase4d/temporal_known_site/galleries/mixed_foreground_03_2022_landfill_78_polygon_1_tile_0065.png"
+    ],
+    "small_waste": [
+      "reports/phase4d/temporal_known_site/galleries/small_waste_01_2022_landfill_89_polygon_1_tile_0062.png",
+      "reports/phase4d/temporal_known_site/galleries/small_waste_02_2021_landfill_24_polygon_3_tile_0046.png",
+      "reports/phase4d/temporal_known_site/galleries/small_waste_03_2021_landfill_36_polygon_1_tile_0002.png"
+    ],
+    "leachate_detection": [
+      "reports/phase4d/temporal_known_site/galleries/leachate_detection_01_2021_landfill_45_polygon_2_tile_0029.png",
+      "reports/phase4d/temporal_known_site/galleries/leachate_detection_02_2022_landfill_85_polygon_5_tile_0008.png",
+      "reports/phase4d/temporal_known_site/galleries/leachate_detection_03_2022_landfill_63_polygon_6_tile_0004.png"
+    ],
+    "val_only_location": [
+      "reports/phase4d/temporal_known_site/galleries/val_only_location_01_2021_landfill_33_polygon_1_tile_0014.png",
+      "reports/phase4d/temporal_known_site/galleries/val_only_location_02_2023_landfill_106_polygon_1_tile_0075.png",
+      "reports/phase4d/temporal_known_site/galleries/val_only_location_03_2022_landfill_68_polygon_3_tile_0013.png"
+    ]
+  }
+}

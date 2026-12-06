@@ -1,0 +1,30 @@
+{
+  "validation_pair_search": {
+    "val_exact_grid_aligned_pairs_in_4d1_val": 0,
+    "conclusion": "No temporally paired 2018-2020 validation pairs exist in temporal_unseen_site_validation. Therefore heuristic boundary tolerance sensitivity (r=1, 3, 5 px) and probability margin bands (p in [0.25, 0.75]) are reported as sensitivity scenarios, NOT empirically calibrated statistical CIs."
+  },
+  "boundary_sensitivity_summary_tier_b": {
+    "mean_reg_1px_m2": 7.91,
+    "mean_reg_3px_m2": 22.65,
+    "mean_reg_5px_m2": 35.73,
+    "mean_seg_margin_m2": 6.83,
+    "mean_combined_3px_m2": 23.84,
+    "r_3px_nonzero_waste_mean_m2": 502.19
+  },
+  "determinate_vs_indeterminate": {
+    "tier_a": {
+      "Increase in visible waste": 4,
+      "Decrease in visible waste": 3,
+      "No detectable change within the supported tolerance": 1
+    },
+    "tier_b": {
+      "No detectable change within the supported tolerance": 542,
+      "Indeterminate": 26,
+      "Decrease in visible waste": 21,
+      "Increase in visible waste": 11
+    },
+    "tier_c": {
+      "Indeterminate": 139
+    }
+  }
+}

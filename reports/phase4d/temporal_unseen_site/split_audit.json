@@ -1,0 +1,228 @@
+{
+  "audit_passed": true,
+  "all_expected_counts_match": true,
+  "checks": {
+    "1_frozen_split_checksums": true,
+    "2_sample_id_uniqueness": true,
+    "3_leakage_group_independence": true,
+    "4_physical_site_independence": true,
+    "5_landfill_id_independence": true,
+    "6_duplicate_group_independence": true,
+    "7_geographic_footprint_leakage_free": true,
+    "8_acquisition_year_restrictions": true,
+    "9_all_files_exist": true,
+    "10_annotation_classes_preserved": true
+  },
+  "expected_vs_actual_counts": {
+    "train": {
+      "expected": {
+        "images": 4298,
+        "leakage_groups": 74,
+        "waste_images": 429,
+        "years": [
+          2018,
+          2019,
+          2020
+        ]
+      },
+      "actual": {
+        "images": 4298,
+        "leakage_groups": 74,
+        "waste_images": 429,
+        "years": [
+          2018,
+          2019,
+          2020
+        ]
+      },
+      "matches_expected": true
+    },
+    "validation": {
+      "expected": {
+        "images": 985,
+        "leakage_groups": 22,
+        "waste_images": 100,
+        "years": [
+          2018,
+          2019,
+          2020
+        ]
+      },
+      "actual": {
+        "images": 985,
+        "leakage_groups": 22,
+        "waste_images": 100,
+        "years": [
+          2018,
+          2019,
+          2020
+        ]
+      },
+      "matches_expected": true
+    },
+    "test": {
+      "expected": {
+        "images": 2071,
+        "leakage_groups": 30,
+        "waste_images": 125,
+        "years": [
+          2021,
+          2022,
+          2023
+        ]
+      },
+      "actual": {
+        "images": 2071,
+        "leakage_groups": 30,
+        "waste_images": 125,
+        "years": [
+          2021,
+          2022,
+          2023
+        ]
+      },
+      "matches_expected": true
+    }
+  },
+  "integrity_manifest": {
+    "checked": 19,
+    "passed": true,
+    "failures": []
+  },
+  "split_checksums": {
+    "data/splits/temporal_unseen_site_train.csv": {
+      "expected_sha256": "b50bdc642dcca5078d1c04b4af6603d90643fa506cf36b6ecf56d8a9818533df",
+      "actual_raw_sha256": "b50bdc642dcca5078d1c04b4af6603d90643fa506cf36b6ecf56d8a9818533df",
+      "matched_in_manifest": true
+    },
+    "data/splits/temporal_unseen_site_validation.csv": {
+      "expected_sha256": "165617509c7b2ed833a5c43e91b5efedbaf5af09d364ee14c8410432bfa3556c",
+      "actual_raw_sha256": "165617509c7b2ed833a5c43e91b5efedbaf5af09d364ee14c8410432bfa3556c",
+      "matched_in_manifest": true
+    },
+    "data/splits/temporal_unseen_site_test.csv": {
+      "expected_sha256": "15857cc59eed6660e9a5e53f2debaf608d78ba1c2e0792ab972166abba166e9a",
+      "actual_raw_sha256": "15857cc59eed6660e9a5e53f2debaf608d78ba1c2e0792ab972166abba166e9a",
+      "matched_in_manifest": true
+    }
+  },
+  "leakage_audit": {
+    "leakage_audit_passed": true,
+    "cross_split_leakage_group_leaks": [],
+    "cross_split_physical_site_leaks": [],
+    "cross_split_landfill_id_leaks": [],
+    "cross_split_duplicate_group_leaks": [],
+    "cross_split_footprint_overlaps": 0
+  },
+  "year_restrictions": {
+    "passed": true,
+    "train_years": [
+      2018,
+      2019,
+      2020
+    ],
+    "validation_years": [
+      2018,
+      2019,
+      2020
+    ],
+    "test_years": [
+      2021,
+      2022,
+      2023
+    ],
+    "train_years_restricted_2018_2020": true,
+    "validation_years_restricted_2018_2020": true,
+    "test_years_restricted_2021_2023": true,
+    "strict_temporal_ordering": true
+  },
+  "split_statistics": {
+    "train": {
+      "total_images": 4298,
+      "leakage_groups": 74,
+      "physical_sites": 77,
+      "foreground_images": 637,
+      "background_only_images": 3661,
+      "waste_images": 429,
+      "leachate_images": 265,
+      "mixed_foreground_images": 57,
+      "valid_pixels": 1125884912,
+      "background_pixels": 1112868430,
+      "leachate_pixels": 5759830,
+      "waste_pixels": 7256652,
+      "background_pct": 98.8439,
+      "leachate_pct": 0.5116,
+      "waste_pct": 0.6445,
+      "years": {
+        "2018": 2386,
+        "2019": 656,
+        "2020": 1256
+      }
+    },
+    "validation": {
+      "total_images": 985,
+      "leakage_groups": 22,
+      "physical_sites": 24,
+      "foreground_images": 152,
+      "background_only_images": 833,
+      "waste_images": 100,
+      "leachate_images": 57,
+      "mixed_foreground_images": 5,
+      "valid_pixels": 258187840,
+      "background_pixels": 254921482,
+      "leachate_pixels": 1447558,
+      "waste_pixels": 1818800,
+      "background_pct": 98.7349,
+      "leachate_pct": 0.5607,
+      "waste_pct": 0.7044,
+      "years": {
+        "2018": 288,
+        "2019": 289,
+        "2020": 408
+      }
+    },
+    "test": {
+      "total_images": 2071,
+      "leakage_groups": 30,
+      "physical_sites": 35,
+      "foreground_images": 214,
+      "background_only_images": 1857,
+      "waste_images": 125,
+      "leachate_images": 99,
+      "mixed_foreground_images": 10,
+      "valid_pixels": 542900224,
+      "background_pixels": 537944154,
+      "leachate_pixels": 3045871,
+      "waste_pixels": 1910199,
+      "background_pct": 99.0871,
+      "leachate_pct": 0.561,
+      "waste_pct": 0.3519,
+      "years": {
+        "2021": 1338,
+        "2022": 78,
+        "2023": 655
+      }
+    }
+  },
+  "sample_id_uniqueness": {
+    "within_split": {
+      "train": true,
+      "validation": true,
+      "test": true
+    },
+    "cross_split_overlap": 0
+  },
+  "missing_files_count": 0,
+  "missing_files_sample": [],
+  "raw_mask_values_seen": [
+    0,
+    1,
+    2
+  ],
+  "loaded_mask_values_seen": [
+    0,
+    1,
+    2,
+    255
+  ]
+}

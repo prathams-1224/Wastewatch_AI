@@ -1,0 +1,242 @@
+{
+  "phase4d2_known_site_distributions": {
+    "train": {
+      "split": "train",
+      "images": 5297,
+      "waste_images": 508,
+      "waste_image_pct": 9.59,
+      "leachate_images": 321,
+      "leachate_image_pct": 6.06,
+      "foreground_images": 770,
+      "background_pixel_pct": 98.8283,
+      "waste_pixel_pct": 0.6286,
+      "leachate_pixel_pct": 0.5431,
+      "gsd_mean_m": 0.2823,
+      "gsd_median_m": 0.254,
+      "fg_component_median_px": 8850.0,
+      "fg_component_mean_px": 17180.0,
+      "fg_component_small_lt500_count": 11,
+      "fg_component_large_gt5000_count": 504,
+      "leakage_groups": 105,
+      "physical_sites": 110,
+      "site_image_count_min_median_max": [
+        1,
+        29.0,
+        441
+      ],
+      "geographic_bbox_span_deg": {
+        "lon_min": -16.4535,
+        "lon_max": 4.2678,
+        "lat_min": 28.1614,
+        "lat_max": 43.5598
+      },
+      "years": {
+        "2018": 2333,
+        "2019": 856,
+        "2020": 2108
+      }
+    },
+    "validation": {
+      "split": "validation",
+      "images": 976,
+      "waste_images": 85,
+      "waste_image_pct": 8.71,
+      "leachate_images": 31,
+      "leachate_image_pct": 3.18,
+      "foreground_images": 109,
+      "background_pixel_pct": 99.3625,
+      "waste_pixel_pct": 0.508,
+      "leachate_pixel_pct": 0.1295,
+      "gsd_mean_m": 0.2615,
+      "gsd_median_m": 0.252,
+      "fg_component_median_px": 5671.0,
+      "fg_component_mean_px": 11902.9,
+      "fg_component_small_lt500_count": 1,
+      "fg_component_large_gt5000_count": 57,
+      "leakage_groups": 19,
+      "physical_sites": 19,
+      "site_image_count_min_median_max": [
+        4,
+        32.0,
+        181
+      ],
+      "geographic_bbox_span_deg": {
+        "lon_min": -17.1381,
+        "lon_max": 3.0203,
+        "lat_min": 28.0504,
+        "lat_max": 43.2679
+      },
+      "years": {
+        "2018": 689,
+        "2019": 131,
+        "2020": 156
+      }
+    },
+    "test": {
+      "split": "test",
+      "images": 8169,
+      "waste_images": 702,
+      "waste_image_pct": 8.59,
+      "leachate_images": 502,
+      "leachate_image_pct": 6.15,
+      "foreground_images": 1128,
+      "background_pixel_pct": 98.8093,
+      "waste_pixel_pct": 0.5926,
+      "leachate_pixel_pct": 0.5981,
+      "gsd_mean_m": 0.2515,
+      "gsd_median_m": 0.2545,
+      "fg_component_median_px": 9037.0,
+      "fg_component_mean_px": 18675.0,
+      "fg_component_small_lt500_count": 27,
+      "fg_component_large_gt5000_count": 725,
+      "leakage_groups": 124,
+      "physical_sites": 130,
+      "site_image_count_min_median_max": [
+        1,
+        42.0,
+        441
+      ],
+      "geographic_bbox_span_deg": {
+        "lon_min": -17.1381,
+        "lon_max": 4.2684,
+        "lat_min": 28.0501,
+        "lat_max": 43.5598
+      },
+      "years": {
+        "2021": 3436,
+        "2022": 2407,
+        "2023": 2326
+      }
+    }
+  },
+  "phase4d1_unseen_site_distributions": {
+    "train": {
+      "split": "train",
+      "images": 4298,
+      "waste_images": 429,
+      "waste_image_pct": 9.98,
+      "leachate_images": 265,
+      "leachate_image_pct": 6.17,
+      "foreground_images": 637,
+      "background_pixel_pct": 98.8439,
+      "waste_pixel_pct": 0.6445,
+      "leachate_pixel_pct": 0.5116,
+      "gsd_mean_m": 0.2759,
+      "gsd_median_m": 0.2528,
+      "fg_component_median_px": 8725.0,
+      "fg_component_mean_px": 16198.2,
+      "fg_component_small_lt500_count": 10,
+      "fg_component_large_gt5000_count": 411,
+      "leakage_groups": 74,
+      "physical_sites": 77,
+      "site_image_count_min_median_max": [
+        1,
+        36.0,
+        272
+      ],
+      "geographic_bbox_span_deg": {
+        "lon_min": -15.4363,
+        "lon_max": 4.2678,
+        "lat_min": 28.0504,
+        "lat_max": 43.5018
+      },
+      "years": {
+        "2018": 2386,
+        "2019": 656,
+        "2020": 1256
+      }
+    },
+    "validation": {
+      "split": "validation",
+      "images": 985,
+      "waste_images": 100,
+      "waste_image_pct": 10.15,
+      "leachate_images": 57,
+      "leachate_image_pct": 5.79,
+      "foreground_images": 152,
+      "background_pixel_pct": 98.7349,
+      "waste_pixel_pct": 0.7044,
+      "leachate_pixel_pct": 0.5607,
+      "gsd_mean_m": 0.2953,
+      "gsd_median_m": 0.2594,
+      "fg_component_median_px": 7299.5,
+      "fg_component_mean_px": 18947.7,
+      "fg_component_small_lt500_count": 2,
+      "fg_component_large_gt5000_count": 100,
+      "leakage_groups": 22,
+      "physical_sites": 24,
+      "site_image_count_min_median_max": [
+        1,
+        22.5,
+        199
+      ],
+      "geographic_bbox_span_deg": {
+        "lon_min": -17.1381,
+        "lon_max": -0.3589,
+        "lat_min": 28.0837,
+        "lat_max": 43.5598
+      },
+      "years": {
+        "2018": 288,
+        "2019": 289,
+        "2020": 408
+      }
+    },
+    "test": {
+      "split": "test",
+      "images": 2071,
+      "waste_images": 125,
+      "waste_image_pct": 6.04,
+      "leachate_images": 99,
+      "leachate_image_pct": 4.78,
+      "foreground_images": 214,
+      "background_pixel_pct": 99.0871,
+      "waste_pixel_pct": 0.3519,
+      "leachate_pixel_pct": 0.561,
+      "gsd_mean_m": 0.2543,
+      "gsd_median_m": 0.251,
+      "fg_component_median_px": 9317.5,
+      "fg_component_mean_px": 19268.2,
+      "fg_component_small_lt500_count": 7,
+      "fg_component_large_gt5000_count": 133,
+      "leakage_groups": 30,
+      "physical_sites": 35,
+      "site_image_count_min_median_max": [
+        4,
+        25.0,
+        441
+      ],
+      "geographic_bbox_span_deg": {
+        "lon_min": -16.4535,
+        "lon_max": 1.8718,
+        "lat_min": 28.1609,
+        "lat_max": 43.3732
+      },
+      "years": {
+        "2021": 1338,
+        "2022": 78,
+        "2023": 655
+      }
+    }
+  },
+  "phase4d1_val_vs_test_investigation": {
+    "stored_val_foreground_miou": 0.5019358631448424,
+    "stored_test_foreground_miou": 0.6670107017123108,
+    "stored_val_per_year_fg_miou": {
+      "2018": 0.36416456820370946,
+      "2019": 0.6307643797758823,
+      "2020": 0.30774235984183024
+    },
+    "stored_test_per_year_fg_miou": {
+      "2021": 0.6386109462571421,
+      "2022": 0.6445305191723316,
+      "2023": 0.6972980924577119
+    },
+    "explained_drivers": [
+      "Validation GSD is coarser (0.2953 m vs 0.2543 m mean in test).",
+      "Validation foreground connected components are smaller (median 7299.5 px vs 9317.5 px in test).",
+      "Early validation years 2018 (0.3642) and 2020 (0.3077) pulled down the 2018-2020 validation average, while 2021-2023 test is dominated by large, sharply delineated multi-tile facilities (up to 441 tiles/site)."
+    ]
+  },
+  "phase4d2_validation_difficulty_note": "Known-site validation has low leachate pixel prevalence (0.1295% vs 0.5431% train and 0.5981% test) and smaller median foreground components (5671.0 px vs 9037.0 px in test)."
+}

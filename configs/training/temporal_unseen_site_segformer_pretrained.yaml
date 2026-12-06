@@ -1,0 +1,41 @@
+experiment:
+  name: "temporal_unseen_site_segformer_b0_pretrained"
+  model_config: "configs/models/segformer_b0_pretrained.yaml"
+  pretrained: true
+  local_files_only: true
+  seed: 42
+  splits:
+    train: "data/splits/temporal_unseen_site_train.csv"
+    validation: "data/splits/temporal_unseen_site_validation.csv"
+  input_size: [512, 512]
+  sampling:
+    strategy: "fg_40_bg_60"
+    foreground_target_ratio: 0.40
+    max_group_oversample_factor: 3.0
+  loss:
+    name: "ce_plus_foreground_dice"
+    ce_weight: 0.5
+    dice_weight: 0.5
+    ignore_index: 255
+  optimizer:
+    name: "AdamW"
+    lr: 0.00006
+    encoder_lr: 0.00006
+    decoder_lr: 0.0003
+    weight_decay: 0.01
+  scheduler:
+    name: "cosine_with_warmup"
+    warmup_ratio: 0.05
+  training:
+    max_epochs: 40
+    early_stopping_patience: 8
+    primary_metric: "val_foreground_miou"
+    checkpoint_frequency: "every_epoch_last_and_best"
+    batch_size: 8
+    grad_accum_steps: 2
+    effective_batch_size_target: 16
+    grad_clip_norm: 1.0
+    amp: true
+    num_workers: 0
+    pin_memory: true
+    require_full_training_flag: true

@@ -1,0 +1,193 @@
+{
+  "overall_pixel_accuracy": 0.9967034181956793,
+  "all_class_miou": 0.7769074234195402,
+  "foreground_miou": 0.6670107017123108,
+  "per_class": {
+    "background": {
+      "support_pixels": 537944154,
+      "tp": 537271985,
+      "fp": 1106230,
+      "fn": 672169,
+      "iou": 0.9967008668339989,
+      "f1_dice": 0.9983477078510853,
+      "precision": 0.9979452548985475,
+      "recall": 0.9987504855383186
+    },
+    "leachate": {
+      "support_pixels": 3045871,
+      "tp": 2457759,
+      "fp": 198535,
+      "fn": 588112,
+      "iou": 0.7575374352038555,
+      "f1_dice": 0.8620441534048909,
+      "precision": 0.9252586498331886,
+      "recall": 0.8069150006681176
+    },
+    "waste": {
+      "support_pixels": 1910199,
+      "tp": 1380765,
+      "fp": 484950,
+      "fn": 529434,
+      "iou": 0.5764839682207662,
+      "f1_dice": 0.7313540509662031,
+      "precision": 0.7400728407071819,
+      "recall": 0.7228383011403524
+    }
+  },
+  "confusion_matrix": [
+    [
+      537271985,
+      198535,
+      473634
+    ],
+    [
+      576796,
+      2457759,
+      11316
+    ],
+    [
+      529434,
+      0,
+      1380765
+    ]
+  ],
+  "ignored_pixels": 0,
+  "num_images": 2071,
+  "waste_false_positive_rate_pixel": 0.0008964120918865371,
+  "background_false_positive_rate_pixel": 0.001249514461681463,
+  "background_only_images": 1857,
+  "background_only_waste_fp_images": 55,
+  "background_only_waste_fp_pct": 2.9618,
+  "background_only_leachate_fp_images": 27,
+  "all_background_baseline": {
+    "overall_pixel_accuracy": 0.9908711218361921,
+    "all_class_miou": 0.33029037394539734,
+    "foreground_miou": 0.0,
+    "per_class": {
+      "background": {
+        "support_pixels": 537944154,
+        "tp": 537944154,
+        "fp": 4956070,
+        "fn": 0,
+        "iou": 0.9908711218361921,
+        "f1_dice": 0.9954146312819143,
+        "precision": 0.9908711218361921,
+        "recall": 1.0
+      },
+      "leachate": {
+        "support_pixels": 3045871,
+        "tp": 0,
+        "fp": 0,
+        "fn": 3045871,
+        "iou": 0.0,
+        "f1_dice": 0.0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "waste": {
+        "support_pixels": 1910199,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1910199,
+        "iou": 0.0,
+        "f1_dice": 0.0,
+        "precision": null,
+        "recall": 0.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        537944154,
+        0,
+        0
+      ],
+      [
+        3045871,
+        0,
+        0
+      ],
+      [
+        1910199,
+        0,
+        0
+      ]
+    ]
+  },
+  "restored_epoch": 9,
+  "restored_best_val_score": 0.5019358631448424,
+  "inference_duration_sec": 277.92,
+  "peak_allocated_vram_mib": 1429.95,
+  "peak_reserved_vram_mib": 1556.0,
+  "year_wise_metrics": [
+    {
+      "group_type": "acquisition_year",
+      "group_value": "2021",
+      "num_images": 1338,
+      "foreground_images": 142,
+      "waste_images": 66,
+      "leachate_images": 84,
+      "valid_pixels": 350748672,
+      "overall_pixel_accuracy": 0.996294697303943,
+      "all_class_miou": 0.7578396230573846,
+      "foreground_miou": 0.6386109462571421,
+      "background_iou": 0.9962969766578696,
+      "leachate_iou": 0.760352029061303,
+      "leachate_f1": 0.8638636096744309,
+      "leachate_precision": 0.9369211476245008,
+      "leachate_recall": 0.8013754113105513,
+      "waste_iou": 0.5168698634529812,
+      "waste_f1": 0.6814953291726502,
+      "waste_precision": 0.7155090500726649,
+      "waste_recall": 0.6505687278486365
+    },
+    {
+      "group_type": "acquisition_year",
+      "group_value": "2022",
+      "num_images": 78,
+      "foreground_images": 14,
+      "waste_images": 10,
+      "leachate_images": 6,
+      "valid_pixels": 20447232,
+      "overall_pixel_accuracy": 0.9978748223720453,
+      "all_class_miou": 0.7623091823710478,
+      "foreground_miou": 0.6445305191723316,
+      "background_iou": 0.99786650876848,
+      "leachate_iou": 0.7205644337591728,
+      "leachate_f1": 0.8375907575688387,
+      "leachate_precision": 0.9070337843183797,
+      "leachate_recall": 0.7780247374404045,
+      "waste_iou": 0.5684966045854905,
+      "waste_f1": 0.7248936375424646,
+      "waste_precision": 0.929786941580756,
+      "waste_recall": 0.5939969791703256
+    },
+    {
+      "group_type": "acquisition_year",
+      "group_value": "2023",
+      "num_images": 655,
+      "foreground_images": 58,
+      "waste_images": 49,
+      "leachate_images": 9,
+      "valid_pixels": 171704320,
+      "overall_pixel_accuracy": 0.9973988365581017,
+      "all_class_miou": 0.7973269511094149,
+      "foreground_miou": 0.6972980924577119,
+      "background_iou": 0.997384668412821,
+      "leachate_iou": 0.7415435738571107,
+      "leachate_f1": 0.851593477175843,
+      "leachate_precision": 0.8416071520985354,
+      "leachate_recall": 0.8618196391723553,
+      "waste_iou": 0.6530526110583132,
+      "waste_f1": 0.79011715258139,
+      "waste_precision": 0.758572940903404,
+      "waste_recall": 0.8243986351549725
+    }
+  ],
+  "geographic_group_summary": {
+    "num_groups": 30,
+    "foreground_groups": 29,
+    "median_group_fg_miou": 0.5786732654522837,
+    "min_group_fg_miou": 0.0,
+    "max_group_fg_miou": 0.8976626048934186
+  }
+}

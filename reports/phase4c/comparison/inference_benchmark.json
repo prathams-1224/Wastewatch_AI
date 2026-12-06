@@ -1,0 +1,28 @@
+{
+  "segformer_b0": {
+    "model_name": "segformer_b0",
+    "total_parameters": 3714915,
+    "checkpoint_size_bytes": 44861061,
+    "checkpoint_size_mib": 42.78,
+    "gpu_bs1_latency_ms": 17.49,
+    "gpu_bs8_batch_latency_ms": 41.8,
+    "gpu_bs8_model_only_samples_per_sec": 191.41,
+    "gpu_e2e_loading_and_inference_samples_per_sec": 48.35,
+    "gpu_inference_peak_allocated_mib": 1425.3,
+    "gpu_inference_peak_reserved_mib": 1528.0,
+    "cpu_bs1_latency_ms_bounded_4samples": 136.86
+  },
+  "unet_resnet34": {
+    "model_name": "unet_resnet34",
+    "total_parameters": 24436659,
+    "checkpoint_size_bytes": 293555991,
+    "checkpoint_size_mib": 279.96,
+    "gpu_bs1_latency_ms": 11.79,
+    "gpu_bs8_batch_latency_ms": 54.05,
+    "gpu_bs8_model_only_samples_per_sec": 148.01,
+    "gpu_e2e_loading_and_inference_samples_per_sec": 47.6,
+    "gpu_inference_peak_allocated_mib": 895.47,
+    "gpu_inference_peak_reserved_mib": 1348.0,
+    "cpu_bs1_latency_ms_bounded_4samples": 203.91
+  }
+}

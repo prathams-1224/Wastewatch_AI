@@ -1,0 +1,74 @@
+{
+  "resampling_unit": "leakage_group_id",
+  "num_independent_groups": 30,
+  "n_replicates": 2000,
+  "seed": 42,
+  "metrics": {
+    "foreground_miou": {
+      "mean": 0.6606096853302735,
+      "ci_95_low": 0.5685451008715161,
+      "ci_95_high": 0.7427770304132443,
+      "valid_replicates": 2000
+    },
+    "all_class_miou": {
+      "mean": 0.7726352470679817,
+      "ci_95_low": 0.7106248645876199,
+      "ci_95_high": 0.8276025036684199,
+      "valid_replicates": 2000
+    },
+    "overall_pixel_accuracy": {
+      "mean": 0.9966883941014921,
+      "ci_95_low": 0.9957868919534721,
+      "ci_95_high": 0.997570033385307,
+      "valid_replicates": 2000
+    },
+    "waste_iou": {
+      "mean": 0.5658425660230739,
+      "ci_95_low": 0.4347707062308058,
+      "ci_95_high": 0.6961581949203707,
+      "valid_replicates": 2000
+    },
+    "waste_f1": {
+      "mean": 0.7198345007700627,
+      "ci_95_low": 0.606049041276421,
+      "ci_95_high": 0.8208647001770338,
+      "valid_replicates": 2000
+    },
+    "waste_precision": {
+      "mean": 0.7303466035246765,
+      "ci_95_low": 0.5831101673485459,
+      "ci_95_high": 0.8369880308417339,
+      "valid_replicates": 2000
+    },
+    "waste_recall": {
+      "mean": 0.7117987844232168,
+      "ci_95_low": 0.5950980477645404,
+      "ci_95_high": 0.8284849437358824,
+      "valid_replicates": 2000
+    },
+    "leachate_iou": {
+      "mean": 0.7553768046374734,
+      "ci_95_low": 0.622372994988601,
+      "ci_95_high": 0.8815007557209934,
+      "valid_replicates": 2000
+    },
+    "leachate_f1": {
+      "mean": 0.8590711975370074,
+      "ci_95_low": 0.7672378631649257,
+      "ci_95_high": 0.9370187629732947,
+      "valid_replicates": 2000
+    },
+    "leachate_precision": {
+      "mean": 0.9215144405118001,
+      "ci_95_low": 0.8557433717323143,
+      "ci_95_high": 0.968294941740369,
+      "valid_replicates": 2000
+    },
+    "leachate_recall": {
+      "mean": 0.8084223886538786,
+      "ci_95_low": 0.6517762747796736,
+      "ci_95_high": 0.9216040884401727,
+      "valid_replicates": 2000
+    }
+  }
+}

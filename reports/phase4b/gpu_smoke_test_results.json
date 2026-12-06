@@ -1,0 +1,125 @@
+{
+  "phase": "4B.2",
+  "gpu_verification": {
+    "cuda_available": true,
+    "pytorch_version": "2.14.1+cu126",
+    "cuda_runtime_version": "12.6",
+    "cudnn_version": 91002,
+    "device_index": 0,
+    "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "compute_capability": "8.9",
+    "total_vram_bytes": 8585216000,
+    "total_vram_mib": 8187.5,
+    "cuda_tensor_compute_ok": true
+  },
+  "dataset_source": "data/splits/spatial_train.csv",
+  "batch_size": 1,
+  "sample_id": "2018_landfill_10_polygon_1_tile_0044",
+  "total_script_duration_sec": 7.4546,
+  "segformer_b0": {
+    "model_name": "segformer_b0",
+    "architecture": "SegFormer",
+    "encoder": "mit_b0",
+    "pretrained": false,
+    "mixed_precision_amp": true,
+    "sample_id": "2018_landfill_10_polygon_1_tile_0044",
+    "input_shape": [
+      1,
+      3,
+      512,
+      512
+    ],
+    "mask_shape": [
+      1,
+      512,
+      512
+    ],
+    "resolution_tested": "512x512",
+    "logits_shape": [
+      1,
+      3,
+      512,
+      512
+    ],
+    "logits_finite": true,
+    "total_parameters": 3714915,
+    "trainable_parameters": 3714915,
+    "loss_value": 1.007782,
+    "loss_finite": true,
+    "gradients_finite": true,
+    "forward_duration_sec": 1.5979,
+    "backward_duration_sec": 2.1395,
+    "optimizer_step_duration_sec": 0.0494,
+    "total_smoke_duration_sec": 4.2593,
+    "peak_allocated_vram_mib": 304.9,
+    "peak_reserved_vram_mib": 396.0,
+    "nvidia_smi_snapshot": {
+      "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "gpu_utilization_pct": 0.0,
+      "memory_utilization_pct": 0.0,
+      "memory_used_mib": 529.0,
+      "memory_total_mib": 8188.0,
+      "power_draw_w": 12.46,
+      "temperature_c": 63.0
+    },
+    "checkpoint_path": "reports/phase4b/temp_checkpoints/segformer_b0_gpu_smoke.pt",
+    "checkpoint_max_abs_diff": 0.0,
+    "checkpoint_consistent": true,
+    "oom_at_512": false,
+    "oom_error": null,
+    "verdict": "PASS"
+  },
+  "unet_resnet34": {
+    "model_name": "unet_resnet34",
+    "architecture": "U-Net",
+    "encoder": "resnet34",
+    "pretrained": false,
+    "mixed_precision_amp": true,
+    "sample_id": "2018_landfill_10_polygon_1_tile_0044",
+    "input_shape": [
+      1,
+      3,
+      512,
+      512
+    ],
+    "mask_shape": [
+      1,
+      512,
+      512
+    ],
+    "resolution_tested": "512x512",
+    "logits_shape": [
+      1,
+      3,
+      512,
+      512
+    ],
+    "logits_finite": true,
+    "total_parameters": 24436659,
+    "trainable_parameters": 24436659,
+    "loss_value": 0.995117,
+    "loss_finite": true,
+    "gradients_finite": true,
+    "forward_duration_sec": 0.0553,
+    "backward_duration_sec": 0.03,
+    "optimizer_step_duration_sec": 0.0493,
+    "total_smoke_duration_sec": 1.1139,
+    "peak_allocated_vram_mib": 494.3,
+    "peak_reserved_vram_mib": 556.0,
+    "nvidia_smi_snapshot": {
+      "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "gpu_utilization_pct": 32.0,
+      "memory_utilization_pct": 14.0,
+      "memory_used_mib": 689.0,
+      "memory_total_mib": 8188.0,
+      "power_draw_w": 14.78,
+      "temperature_c": 63.0
+    },
+    "checkpoint_path": "reports/phase4b/temp_checkpoints/unet_resnet34_gpu_smoke.pt",
+    "checkpoint_max_abs_diff": 0.0,
+    "checkpoint_consistent": true,
+    "oom_at_512": false,
+    "oom_error": null,
+    "verdict": "PASS"
+  }
+}

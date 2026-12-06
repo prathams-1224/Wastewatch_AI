@@ -24,6 +24,8 @@ def evaluate_model(
     num_classes: int = 3,
     ignore_index: int = 255,
     max_batches: int | None = None,
+    criterion: nn.Module | None = None,
+    use_amp: bool = False,
 ) -> dict[str, Any]:
     """Evaluate a segmentation model via valid-pixel confusion matrix aggregation."""
     model.eval()
@@ -31,6 +33,9 @@ def evaluate_model(
     ignored_pixels = 0
     bg_only_samples = 0
     bg_only_fp_pixels = 0
+    val_loss_sum = 0.0
+    val_batches = 0
+    amp_enabled = bool(use_amp and device.type == "cuda")
 
     group_cms: dict[str, np.ndarray] = defaultdict(lambda: np.zeros((num_classes, num_classes), dtype=np.int64))
     year_cms: dict[int, np.ndarray] = defaultdict(lambda: np.zeros((num_classes, num_classes), dtype=np.int64))
@@ -38,9 +43,15 @@ def evaluate_model(
     for b_idx, batch in enumerate(dataloader):
         if max_batches is not None and b_idx >= max_batches:
             break
-        images = batch["image"].to(device)
+        images = batch["image"].to(device, non_blocking=device.type == "cuda")
+        mask_tensors = batch["mask"].to(device, non_blocking=device.type == "cuda") if criterion is not None else None
         masks = batch["mask"].cpu().numpy()
-        logits = model(images)
+        with torch.amp.autocast("cuda", enabled=amp_enabled):
+            logits = model(images)
+            if criterion is not None and mask_tensors is not None:
+                loss = criterion(logits, mask_tensors)
+                val_loss_sum += float(loss.item())
+                val_batches += 1
         preds = torch.argmax(logits, dim=1).cpu().numpy()
 
         groups = batch.get("leakage_group_id", ["unknown"] * len(masks))
@@ -63,6 +74,8 @@ def evaluate_model(
             year_cms[y_key] = update_confusion_matrix(year_cms[y_key], yt, yp, num_classes=num_classes, ignore_index=ignore_index)
 
     metrics = compute_metrics_from_confusion_matrix(cm)
+    if criterion is not None:
+        metrics["val_loss"] = round(val_loss_sum / max(1, val_batches), 6)
     metrics["ignored_pixels"] = int(ignored_pixels)
     metrics["background_only_samples"] = int(bg_only_samples)
     metrics["background_only_fp_pixels"] = int(bg_only_fp_pixels)

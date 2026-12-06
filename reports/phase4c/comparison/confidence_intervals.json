@@ -1,0 +1,92 @@
+{
+  "resampling_unit": "leakage_group_id",
+  "num_independent_groups": 30,
+  "n_replicates": 2000,
+  "seed": 42,
+  "segformer_b0": {
+    "waste_iou": {
+      "mean": 0.5402015001926134,
+      "ci_95_low": 0.42300352032114935,
+      "ci_95_high": 0.6401179364737035,
+      "valid_replicates": 2000
+    },
+    "waste_f1": {
+      "mean": 0.6996938451793094,
+      "ci_95_low": 0.5945220985262561,
+      "ci_95_high": 0.7805754857464391,
+      "valid_replicates": 2000
+    },
+    "leachate_iou": {
+      "mean": 0.7814041761728315,
+      "ci_95_low": 0.662949115355794,
+      "ci_95_high": 0.8986982652805572,
+      "valid_replicates": 2000
+    },
+    "foreground_miou": {
+      "mean": 0.6608028381827225,
+      "ci_95_low": 0.5676679526255379,
+      "ci_95_high": 0.7511608259575014,
+      "valid_replicates": 2000
+    }
+  },
+  "unet_resnet34": {
+    "waste_iou": {
+      "mean": 0.4937655063167725,
+      "ci_95_low": 0.366074553747421,
+      "ci_95_high": 0.5994308025314964,
+      "valid_replicates": 2000
+    },
+    "waste_f1": {
+      "mean": 0.6588308114942117,
+      "ci_95_low": 0.5359510616830255,
+      "ci_95_high": 0.7495551553470473,
+      "valid_replicates": 2000
+    },
+    "leachate_iou": {
+      "mean": 0.7087030878453779,
+      "ci_95_low": 0.6503378165790052,
+      "ci_95_high": 0.7576980376492993,
+      "valid_replicates": 2000
+    },
+    "foreground_miou": {
+      "mean": 0.6012342970810751,
+      "ci_95_low": 0.5234951566783759,
+      "ci_95_high": 0.6740201687534865,
+      "valid_replicates": 2000
+    }
+  },
+  "paired_difference_segformer_minus_unet": {
+    "waste_iou": {
+      "mean": 0.046435993875840804,
+      "ci_95_low": -0.004495247437497109,
+      "ci_95_high": 0.08036621054487042,
+      "valid_replicates": 2000,
+      "prob_segformer_gt_unet": 0.9695,
+      "excludes_zero": false
+    },
+    "waste_f1": {
+      "mean": 0.040863033685097555,
+      "ci_95_low": -0.003686123333372207,
+      "ci_95_high": 0.07749703105884441,
+      "valid_replicates": 2000,
+      "prob_segformer_gt_unet": 0.9695,
+      "excludes_zero": false
+    },
+    "leachate_iou": {
+      "mean": 0.07270108832745359,
+      "ci_95_low": -0.022611760632147267,
+      "ci_95_high": 0.1644138682265695,
+      "valid_replicates": 2000,
+      "prob_segformer_gt_unet": 0.9105,
+      "excludes_zero": false
+    },
+    "foreground_miou": {
+      "mean": 0.0595685411016472,
+      "ci_95_low": 0.0005924601443655295,
+      "ci_95_high": 0.10744934444535936,
+      "valid_replicates": 2000,
+      "prob_segformer_gt_unet": 0.975,
+      "excludes_zero": true
+    }
+  }
+}

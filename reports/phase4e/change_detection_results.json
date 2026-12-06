@@ -1,0 +1,132 @@
+{
+  "phase": "4E_Stage2_Complete",
+  "model_checkpoint_id": "temporal_unseen_site_segformer_b0",
+  "model_checkpoint_sha256": "b093a7f414006ee638775be86bef91a6ddf9721dd578254ce1615f7bcd477ff8",
+  "preprocess_sha256": "39eb6940e4f175fe12561a3388a7e3e438df45bceaa584e806e75bcb957198a6",
+  "tier_counts": {
+    "Tier_A": 8,
+    "Tier_B": 600,
+    "Tier_C_excluded": 139,
+    "total": 747
+  },
+  "tier_b_gpu_inference_duration_sec": 0.0,
+  "evaluation_summary": {
+    "all_eligible_608": {
+      "subset": "all_eligible_608",
+      "count": 608,
+      "earlier_waste_mae_m2": 36.11,
+      "later_waste_mae_m2": 30.85,
+      "net_change_mae_m2": 39.22,
+      "net_change_rmse_m2": 224.47,
+      "net_change_signed_bias_m2": 4.68,
+      "net_change_median_abs_err_m2": 0.0,
+      "nonzero_gt_change_median_rel_error": 0.3725,
+      "pearson_r": 0.9133,
+      "spearman_rho": 0.5418,
+      "raw_direction_agreement": 0.9359,
+      "determinate_count": 582,
+      "indeterminate_count": 26,
+      "determinate_coverage": 0.9572,
+      "indeterminate_rate": 0.0428,
+      "conditional_direction_agreement_non_indet": 0.9622,
+      "per_gt_direction_raw_accuracy": {
+        "decrease": 1.0,
+        "stable": 0.9429,
+        "increase": 0.6842
+      }
+    },
+    "waste_containing": {
+      "subset": "waste_containing",
+      "count": 30,
+      "earlier_waste_mae_m2": 581.58,
+      "later_waste_mae_m2": 598.25,
+      "net_change_mae_m2": 622.96,
+      "net_change_rmse_m2": 955.56,
+      "net_change_signed_bias_m2": 218.21,
+      "net_change_median_abs_err_m2": 396.06,
+      "nonzero_gt_change_median_rel_error": 0.3725,
+      "pearson_r": 0.9274,
+      "spearman_rho": 0.9116,
+      "raw_direction_agreement": 0.8,
+      "determinate_count": 26,
+      "indeterminate_count": 4,
+      "determinate_coverage": 0.8667,
+      "indeterminate_rate": 0.1333,
+      "conditional_direction_agreement_non_indet": 0.8077,
+      "per_gt_direction_raw_accuracy": {
+        "decrease": 1.0,
+        "increase": 0.6842
+      }
+    },
+    "background_only": {
+      "subset": "no_gt_waste_pairs",
+      "count": 578,
+      "earlier_waste_mae_m2": 7.8,
+      "later_waste_mae_m2": 1.4,
+      "net_change_mae_m2": 8.92,
+      "net_change_rmse_m2": 74.91,
+      "net_change_signed_bias_m2": -6.4,
+      "net_change_median_abs_err_m2": 0.0,
+      "nonzero_gt_change_median_rel_error": null,
+      "pearson_r": null,
+      "spearman_rho": null,
+      "raw_direction_agreement": 0.9429,
+      "determinate_count": 556,
+      "indeterminate_count": 22,
+      "determinate_coverage": 0.9619,
+      "indeterminate_rate": 0.0381,
+      "conditional_direction_agreement_non_indet": 0.9694,
+      "per_gt_direction_raw_accuracy": {
+        "stable": 0.9429
+      }
+    },
+    "leachate_containing": {
+      "subset": "leachate_containing",
+      "count": 20,
+      "earlier_waste_mae_m2": 85.15,
+      "later_waste_mae_m2": 67.24,
+      "net_change_mae_m2": 128.2,
+      "net_change_rmse_m2": 330.7,
+      "net_change_signed_bias_m2": -98.7,
+      "net_change_median_abs_err_m2": 0.0,
+      "nonzero_gt_change_median_rel_error": 41.3309,
+      "pearson_r": -0.1308,
+      "spearman_rho": -0.0322,
+      "raw_direction_agreement": 0.7,
+      "determinate_count": 14,
+      "indeterminate_count": 6,
+      "determinate_coverage": 0.7,
+      "indeterminate_rate": 0.3,
+      "conditional_direction_agreement_non_indet": 0.8571,
+      "per_gt_direction_raw_accuracy": {
+        "decrease": 1.0,
+        "stable": 0.7222,
+        "increase": 0.0
+      }
+    }
+  },
+  "site_level_mosaic_count": 5,
+  "galleries": {
+    "tier_a": 8,
+    "tier_b_representative": 24,
+    "tier_b_failures": 12,
+    "tier_c_diagnostic": 8
+  },
+  "plots": [
+    "reports/phase4e/plots/actual_vs_predicted_change.png",
+    "reports/phase4e/plots/signed_area_error_distribution.png",
+    "reports/phase4e/plots/change_direction_confusion_matrix.png",
+    "reports/phase4e/plots/registration_tier_comparison.png",
+    "reports/phase4e/plots/indeterminate_rate.png",
+    "reports/phase4e/plots/performance_by_foreground_size.png",
+    "reports/phase4e/plots/performance_by_year_transition.png",
+    "reports/phase4e/plots/geographic_performance.png",
+    "reports/phase4e/plots/site_level_mosaic_comparison.png"
+  ],
+  "application_outputs": {
+    "parquet_path": "data/processed/historical_change/historical_change_records.parquet",
+    "geojson_path": "data/processed/historical_change/historical_change_features.geojson",
+    "records_count": 747,
+    "geojson_features_count": 747
+  }
+}

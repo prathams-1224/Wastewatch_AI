@@ -1,0 +1,60 @@
+{
+  "overall_pixel_accuracy": 0.9960630729049688,
+  "all_class_miou": 0.7346999274771536,
+  "foreground_miou": 0.6040267200976726,
+  "per_class": {
+    "background": {
+      "support_pixels": 795856386,
+      "tp": 794369111,
+      "fp": 1665855,
+      "fn": 1487275,
+      "iou": 0.9960463422361158,
+      "f1_dice": 0.9980192555251723,
+      "precision": 0.9979073092625934,
+      "recall": 0.9981312269070616
+    },
+    "leachate": {
+      "support_pixels": 3708020,
+      "tp": 2956382,
+      "fp": 443807,
+      "fn": 751638,
+      "iou": 0.7120677234383802,
+      "f1_dice": 0.8318219118205444,
+      "precision": 0.8694757850225384,
+      "recall": 0.7972939736031629
+    },
+    "waste": {
+      "support_pixels": 2858378,
+      "tp": 1938211,
+      "fp": 1049418,
+      "fn": 920167,
+      "iou": 0.4959857167569648,
+      "f1_dice": 0.6630888399552036,
+      "precision": 0.6487455437070667,
+      "recall": 0.6780807157066
+    }
+  },
+  "confusion_matrix": [
+    [
+      794369111,
+      440965,
+      1046310
+    ],
+    [
+      748530,
+      2956382,
+      3108
+    ],
+    [
+      917325,
+      2842,
+      1938211
+    ]
+  ],
+  "ignored_pixels": 0,
+  "restored_epoch": 2,
+  "restored_best_val_score": 0.4800568080111852,
+  "inference_duration_sec": 129.83,
+  "peak_allocated_vram_mib": 904.54,
+  "peak_reserved_vram_mib": 1280.0
+}

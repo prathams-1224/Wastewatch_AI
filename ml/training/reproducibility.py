@@ -35,6 +35,7 @@ def set_rng_state(state: dict[str, Any]) -> None:
     if "numpy" in state:
         np.random.set_state(state["numpy"])
     if "torch" in state:
-        torch.set_rng_state(state["torch"])
+        torch.set_rng_state(state["torch"].detach().cpu().to(torch.uint8))
     if state.get("torch_cuda") is not None and torch.cuda.is_available():
-        torch.cuda.set_rng_state_all(state["torch_cuda"])
+        cuda_states = [s.detach().cpu().to(torch.uint8) for s in state["torch_cuda"]]
+        torch.cuda.set_rng_state_all(cuda_states)

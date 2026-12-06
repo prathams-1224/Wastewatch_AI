@@ -1,0 +1,104 @@
+{
+  "phase": "4C.2",
+  "dataset": "data/splits/spatial_train.csv",
+  "samples_per_epoch": 48,
+  "batch_size": 4,
+  "augment": true,
+  "results": [
+    {
+      "num_workers": 0,
+      "pin_memory": false,
+      "persistent_workers": false,
+      "prefetch_factor": null,
+      "batch_size": 4,
+      "batches_loaded": 12,
+      "samples_loaded": 48,
+      "duration_sec": 1.7498,
+      "batches_per_sec": 6.86,
+      "samples_per_sec": 27.43,
+      "nvidia_smi": {
+        "gpu_utilization_pct": 3.0,
+        "memory_utilization_pct": 0.0,
+        "memory_used_mib": 183.0,
+        "power_draw_w": 17.67,
+        "temperature_c": 58.0
+      }
+    },
+    {
+      "num_workers": 0,
+      "pin_memory": true,
+      "persistent_workers": false,
+      "prefetch_factor": null,
+      "batch_size": 4,
+      "batches_loaded": 12,
+      "samples_loaded": 48,
+      "duration_sec": 1.2607,
+      "batches_per_sec": 9.52,
+      "samples_per_sec": 38.07,
+      "nvidia_smi": {
+        "gpu_utilization_pct": 3.0,
+        "memory_utilization_pct": 0.0,
+        "memory_used_mib": 183.0,
+        "power_draw_w": 9.46,
+        "temperature_c": 58.0
+      }
+    },
+    {
+      "num_workers": 2,
+      "pin_memory": true,
+      "persistent_workers": true,
+      "prefetch_factor": 2,
+      "batch_size": 4,
+      "batches_loaded": 12,
+      "samples_loaded": 48,
+      "duration_sec": 21.5202,
+      "batches_per_sec": 0.56,
+      "samples_per_sec": 2.23,
+      "nvidia_smi": {
+        "gpu_utilization_pct": 19.0,
+        "memory_utilization_pct": 3.0,
+        "memory_used_mib": 183.0,
+        "power_draw_w": 4.89,
+        "temperature_c": 56.0
+      }
+    },
+    {
+      "num_workers": 2,
+      "pin_memory": true,
+      "persistent_workers": true,
+      "prefetch_factor": 4,
+      "batch_size": 4,
+      "batches_loaded": 12,
+      "samples_loaded": 48,
+      "duration_sec": 21.9512,
+      "batches_per_sec": 0.55,
+      "samples_per_sec": 2.19,
+      "nvidia_smi": {
+        "gpu_utilization_pct": 18.0,
+        "memory_utilization_pct": 3.0,
+        "memory_used_mib": 183.0,
+        "power_draw_w": 4.87,
+        "temperature_c": 55.0
+      }
+    },
+    {
+      "num_workers": 4,
+      "pin_memory": true,
+      "persistent_workers": true,
+      "prefetch_factor": 2,
+      "batch_size": 4,
+      "batches_loaded": 12,
+      "samples_loaded": 48,
+      "duration_sec": 40.7048,
+      "batches_per_sec": 0.29,
+      "samples_per_sec": 1.18,
+      "nvidia_smi": {
+        "gpu_utilization_pct": 38.0,
+        "memory_utilization_pct": 6.0,
+        "memory_used_mib": 183.0,
+        "power_draw_w": 5.32,
+        "temperature_c": 54.0
+      }
+    }
+  ]
+}

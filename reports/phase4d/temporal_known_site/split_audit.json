@@ -1,0 +1,229 @@
+{
+  "experiment_type": "known_site_temporal_generalization",
+  "audit_passed": true,
+  "all_expected_counts_match": true,
+  "checks": {
+    "frozen_checksums_verified": true,
+    "unique_sample_identifiers": true,
+    "images_and_masks_exist_512x512": true,
+    "semantic_labels_valid_0_1_2_255": true,
+    "train_validation_independent": true,
+    "known_site_test_membership_valid": true,
+    "no_cross_split_duplicate_group_or_exact_image": true,
+    "temporal_ordering_strict": true
+  },
+  "expected_vs_actual_counts": {
+    "train": {
+      "expected": {
+        "images": 5297,
+        "leakage_groups": 105,
+        "waste_images": 508,
+        "years": [
+          2018,
+          2019,
+          2020
+        ]
+      },
+      "actual": {
+        "images": 5297,
+        "leakage_groups": 105,
+        "waste_images": 508,
+        "years": [
+          2018,
+          2019,
+          2020
+        ]
+      },
+      "matches_expected": true
+    },
+    "validation": {
+      "expected": {
+        "images": 976,
+        "leakage_groups": 19,
+        "waste_images": 85,
+        "years": [
+          2018,
+          2019,
+          2020
+        ]
+      },
+      "actual": {
+        "images": 976,
+        "leakage_groups": 19,
+        "waste_images": 85,
+        "years": [
+          2018,
+          2019,
+          2020
+        ]
+      },
+      "matches_expected": true
+    },
+    "test": {
+      "expected": {
+        "images": 8169,
+        "leakage_groups": 124,
+        "waste_images": 702,
+        "years": [
+          2021,
+          2022,
+          2023
+        ]
+      },
+      "actual": {
+        "images": 8169,
+        "leakage_groups": 124,
+        "waste_images": 702,
+        "years": [
+          2021,
+          2022,
+          2023
+        ]
+      },
+      "matches_expected": true
+    }
+  },
+  "known_site_composition": {
+    "train_val_group_overlap": 0,
+    "test_in_train_groups_images": 6806,
+    "test_in_train_groups_count": 105,
+    "test_in_val_only_groups_images": 1363,
+    "test_in_val_only_groups_count": 19,
+    "test_outside_known_groups_images": 0,
+    "test_groups_total": 124,
+    "passed": true
+  },
+  "train_validation_leakage_audit": {
+    "leakage_audit_passed": true,
+    "cross_split_leakage_group_leaks": [],
+    "cross_split_physical_site_leaks": [],
+    "cross_split_landfill_id_leaks": [],
+    "cross_split_duplicate_group_leaks": [],
+    "cross_split_footprint_overlaps": 0
+  },
+  "all_splits_footprint_and_dup_audit": {
+    "cross_split_duplicate_group_leaks": [],
+    "expected_same_site_footprint_overlaps_across_periods": 18831,
+    "cross_split_exact_tiff_sha256_duplicates": 0
+  },
+  "year_restrictions": {
+    "passed": true,
+    "train_years": [
+      2018,
+      2019,
+      2020
+    ],
+    "validation_years": [
+      2018,
+      2019,
+      2020
+    ],
+    "test_years": [
+      2021,
+      2022,
+      2023
+    ],
+    "train_years_restricted_2018_2020": true,
+    "validation_years_restricted_2018_2020": true,
+    "test_years_restricted_2021_2023": true,
+    "strict_temporal_ordering": true
+  },
+  "split_checksums": {
+    "data/splits/temporal_known_site_train.csv": {
+      "expected_sha256": "eb08f91160a817d7e115674a6c28cccb2777fe3d2a6d1c59f32cc1642098d173",
+      "actual_raw_sha256": "eb08f91160a817d7e115674a6c28cccb2777fe3d2a6d1c59f32cc1642098d173",
+      "matched_in_manifest": true
+    },
+    "data/splits/temporal_known_site_validation.csv": {
+      "expected_sha256": "ee3ccdcbc487a3c188f60bc74e4327b56917df6b0a70b1a099596139002d9adc",
+      "actual_raw_sha256": "ee3ccdcbc487a3c188f60bc74e4327b56917df6b0a70b1a099596139002d9adc",
+      "matched_in_manifest": true
+    },
+    "data/splits/temporal_known_site_test.csv": {
+      "expected_sha256": "23ec152a1da63bf97b48dfbb44d1e67c92e899ef706bf9a00c46c6a4d7f51f0a",
+      "actual_raw_sha256": "23ec152a1da63bf97b48dfbb44d1e67c92e899ef706bf9a00c46c6a4d7f51f0a",
+      "matched_in_manifest": true
+    }
+  },
+  "split_statistics": {
+    "train": {
+      "total_images": 5297,
+      "leakage_groups": 105,
+      "physical_sites": 110,
+      "foreground_images": 770,
+      "background_only_images": 4527,
+      "waste_images": 508,
+      "leachate_images": 321,
+      "mixed_foreground_images": 59,
+      "valid_pixels": 1388022768,
+      "background_pixels": 1371758947,
+      "leachate_pixels": 7538471,
+      "waste_pixels": 8725350,
+      "background_pct": 98.8283,
+      "leachate_pct": 0.5431,
+      "waste_pct": 0.6286,
+      "years": {
+        "2018": 2333,
+        "2019": 856,
+        "2020": 2108
+      }
+    },
+    "validation": {
+      "total_images": 976,
+      "leakage_groups": 19,
+      "physical_sites": 19,
+      "foreground_images": 109,
+      "background_only_images": 867,
+      "waste_images": 85,
+      "leachate_images": 31,
+      "mixed_foreground_images": 7,
+      "valid_pixels": 255572544,
+      "background_pixels": 253943197,
+      "leachate_pixels": 331066,
+      "waste_pixels": 1298281,
+      "background_pct": 99.3625,
+      "leachate_pct": 0.1295,
+      "waste_pct": 0.508,
+      "years": {
+        "2018": 689,
+        "2019": 131,
+        "2020": 156
+      }
+    },
+    "test": {
+      "total_images": 8169,
+      "leakage_groups": 124,
+      "physical_sites": 130,
+      "foreground_images": 1128,
+      "background_only_images": 7041,
+      "waste_images": 702,
+      "leachate_images": 502,
+      "mixed_foreground_images": 76,
+      "valid_pixels": 2141102336,
+      "background_pixels": 2115609134,
+      "leachate_pixels": 12805626,
+      "waste_pixels": 12687576,
+      "background_pct": 98.8093,
+      "leachate_pct": 0.5981,
+      "waste_pct": 0.5926,
+      "years": {
+        "2021": 3436,
+        "2022": 2407,
+        "2023": 2326
+      }
+    }
+  },
+  "mask_values": {
+    "raw_png": [
+      0,
+      1,
+      2
+    ],
+    "loaded_with_alpha_ignore": [
+      0,
+      1,
+      2,
+      255
+    ]
+  }
+}

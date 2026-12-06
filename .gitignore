@@ -15,9 +15,13 @@ env/
 # Raw and generated datasets (restricted data protection)
 data/raw/
 data/interim/
-data/processed/
 data/metadata/
 data/splits/
+data/processed/*
+!data/processed/historical_change/
+data/processed/historical_change/*
+!data/processed/historical_change/historical_change_records.parquet
+!data/processed/historical_change/historical_change_features.geojson
 
 # Imagery, annotations, and dataset archives
 *.tif
@@ -32,20 +36,90 @@ data/splits/
 *.7z
 *.rar
 
-# Model checkpoints and exported weights
-models/checkpoints/
+# Model checkpoints and exported weights (exclude temp/resume weights; keep final best models via Git LFS)
+models/checkpoints/*
+!models/checkpoints/*/
+models/checkpoints/*/*
+!models/checkpoints/*/config_snapshot.yaml
+!models/checkpoints/*/training_log.csv
+!models/checkpoints/*/training_log.json
 models/exported/
 *.pt
+!models/checkpoints/*/best_checkpoint.pt
 *.pth
 *.ckpt
 *.onnx
 *.safetensors
 
-# Reports and notebook checkpoints
-reports/
-.ipynb_checkpoints/
+# Reports: include curated JSON/CSV/MD metrics and summary plots; exclude temp checkpoints, galleries, and binary caches
+reports/*
+!reports/phase4b/
+reports/phase4b/*
+!reports/phase4b/gpu_smoke_test_results.json
+!reports/phase4c/
+reports/phase4c/*
+!reports/phase4c/dataloader_benchmark.json
+!reports/phase4c/gpu_training_benchmark.json
+!reports/phase4c/pretrained_initialization_results.json
+!reports/phase4c/comparison/
+reports/phase4c/comparison/*
+!reports/phase4c/comparison/*.json
+!reports/phase4c/comparison/*.csv
+!reports/phase4c/comparison/plots/
+reports/phase4c/comparison/plots/*
+!reports/phase4c/comparison/plots/*.png
+!reports/phase4c/pilot/
+reports/phase4c/pilot/*
+!reports/phase4c/pilot/*.json
+!reports/phase4c/segformer_b0/
+reports/phase4c/segformer_b0/*
+!reports/phase4c/segformer_b0/*.json
+!reports/phase4c/segformer_b0/*.csv
+!reports/phase4c/segformer_b0/*.png
+!reports/phase4c/unet_pilot/
+reports/phase4c/unet_pilot/*
+!reports/phase4c/unet_pilot/*.json
+!reports/phase4c/unet_pilot/*.md
+!reports/phase4c/unet_resnet34/
+reports/phase4c/unet_resnet34/*
+!reports/phase4c/unet_resnet34/*.json
+!reports/phase4c/unet_resnet34/*.csv
+!reports/phase4c/unet_resnet34/*.png
+!reports/phase4d/
+reports/phase4d/*
+!reports/phase4d/temporal_comparison.json
+!reports/phase4d/temporal_known_site/
+reports/phase4d/temporal_known_site/*
+!reports/phase4d/temporal_known_site/*.json
+!reports/phase4d/temporal_known_site/*.csv
+!reports/phase4d/temporal_known_site/plots/
+reports/phase4d/temporal_known_site/plots/*
+!reports/phase4d/temporal_known_site/plots/*.png
+!reports/phase4d/temporal_unseen_site/
+reports/phase4d/temporal_unseen_site/*
+!reports/phase4d/temporal_unseen_site/*.json
+!reports/phase4d/temporal_unseen_site/*.csv
+!reports/phase4d/temporal_unseen_site/*.md
+!reports/phase4d/temporal_unseen_site/plots/
+reports/phase4d/temporal_unseen_site/plots/*
+!reports/phase4d/temporal_unseen_site/plots/*.png
+!reports/phase4e/
+reports/phase4e/*
+!reports/phase4e/*.json
+!reports/phase4e/*.csv
+!reports/phase4e/*.md
+!reports/phase4e/*.png
+!reports/phase4e/plots/
+reports/phase4e/plots/*
+!reports/phase4e/plots/*.png
+!reports/phase4e/predictions_cache/
+reports/phase4e/predictions_cache/*
+!reports/phase4e/predictions_cache/b093a7f4_39eb6940/
+reports/phase4e/predictions_cache/b093a7f4_39eb6940/*
+!reports/phase4e/predictions_cache/b093a7f4_39eb6940/cache_index.json
 
-# Python caches and test artifacts
+# Notebook checkpoints, Python caches, IDE folders, and test artifacts
+.ipynb_checkpoints/
 __pycache__/
 *.py[cod]
 *$py.class
@@ -53,6 +127,9 @@ __pycache__/
 .pytest_cache/
 .coverage
 htmlcov/
+.vscode/
+.idea/
+*.log
 
 # Node.js and frontend build artifacts
 node_modules/

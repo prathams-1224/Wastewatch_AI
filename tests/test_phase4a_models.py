@@ -156,12 +156,59 @@ def test_trainer_grad_accum_checkpoint_and_safeguard(tmp_path: Path) -> None:
     assert "foreground_miou" in ev
 
 
+TEXT_CHECK_EXTENSIONS = frozenset(
+    {".yaml", ".yml", ".txt", ".csv", ".json", ".md", ".py", ".toml", ".ini", ".cfg"}
+)
+
+
+def _verify_file_sha256(path: Path, expected_sha256: str) -> bool:
+    """Verify SHA-256 against raw bytes, with CRLF-to-LF fallback for recognized text files."""
+    raw_bytes = path.read_bytes()
+    if hashlib.sha256(raw_bytes).hexdigest() == expected_sha256:
+        return True
+    if path.suffix.lower() in TEXT_CHECK_EXTENSIONS:
+        normalized_bytes = raw_bytes.replace(b"\r\n", b"\n")
+        return hashlib.sha256(normalized_bytes).hexdigest() == expected_sha256
+    return False
+
+
 def test_frozen_split_integrity_and_portability() -> None:
     integ = pd.read_csv("data/metadata/dataset_integrity_manifest.csv")
     for r in integ.itertuples(index=False):
         p = Path(r.rel_path)
         assert p.is_file()
-        assert hashlib.sha256(p.read_bytes()).hexdigest() == r.sha256
+        assert _verify_file_sha256(p, r.sha256), f"SHA-256 mismatch for {r.rel_path}"
 
     smoke_cfg = yaml.safe_load(Path("configs/training/cpu_smoke_test.yaml").read_text(encoding="utf-8"))
     assert smoke_cfg["experiment"]["training"]["max_steps"] == 2
+
+
+def test_checksum_newline_normalization_policy(tmp_path: Path) -> None:
+    lf_content = b"project:\n  name: WasteWatch AI\n  seed: 42\n"
+    crlf_content = lf_content.replace(b"\n", b"\r\n")
+    altered_lf = b"project:\n  name: WasteWatch AI\n  seed: 43\n"
+    altered_crlf = altered_lf.replace(b"\n", b"\r\n")
+    expected_lf_hash = hashlib.sha256(lf_content).hexdigest()
+    expected_crlf_hash = hashlib.sha256(crlf_content).hexdigest()
+
+    lf_yaml = tmp_path / "sample_lf.yaml"
+    crlf_yaml = tmp_path / "sample_crlf.yaml"
+    altered_lf_yaml = tmp_path / "sample_altered_lf.yaml"
+    altered_crlf_yaml = tmp_path / "sample_altered_crlf.yaml"
+    lf_yaml.write_bytes(lf_content)
+    crlf_yaml.write_bytes(crlf_content)
+    altered_lf_yaml.write_bytes(altered_lf)
+    altered_crlf_yaml.write_bytes(altered_crlf)
+
+    assert _verify_file_sha256(lf_yaml, expected_lf_hash) is True
+    assert _verify_file_sha256(crlf_yaml, expected_lf_hash) is True
+    assert _verify_file_sha256(crlf_yaml, expected_crlf_hash) is True
+    assert _verify_file_sha256(altered_lf_yaml, expected_lf_hash) is False
+    assert _verify_file_sha256(altered_crlf_yaml, expected_lf_hash) is False
+
+    # Binary files must only match raw SHA-256 and never undergo newline normalization
+    for ext in (".tif", ".png", ".parquet", ".pt"):
+        bin_file = tmp_path / f"binary{ext}"
+        bin_file.write_bytes(crlf_content)
+        assert _verify_file_sha256(bin_file, expected_crlf_hash) is True
+        assert _verify_file_sha256(bin_file, expected_lf_hash) is False

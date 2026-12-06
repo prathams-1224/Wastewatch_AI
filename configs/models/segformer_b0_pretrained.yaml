@@ -1,0 +1,23 @@
+model:
+  name: "segformer_b0"
+  architecture: "SegFormer"
+  encoder: "mit_b0"
+  pretrained: true
+  num_classes: 3
+  ignore_index: 255
+  id2label:
+    0: "Background"
+    1: "Leachate pond"
+    2: "Waste pile"
+  label2id:
+    "Background": 0
+    "Leachate pond": 1
+    "Waste pile": 2
+  pretrained_checkpoint: "nvidia/mit-b0"
+  pretrained_revision: "80983a413c30d36a39c20203974ae7807835e2b4"
+  pretrained_license: "NVIDIA Source Code License (non-commercial research; see NVlabs/SegFormer LICENSE)"
+  upsample_mode: "bilinear"
+  align_corners: false
+  normalization:
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]

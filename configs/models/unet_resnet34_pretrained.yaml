@@ -1,0 +1,23 @@
+model:
+  name: "unet_resnet34"
+  architecture: "U-Net"
+  encoder: "resnet34"
+  pretrained: true
+  encoder_weights: "imagenet"
+  encoder_hub_repo: "smp-hub/resnet34.imagenet"
+  encoder_revision: "7a57b34f723329ff020b3f8bc41771163c519d0c"
+  in_channels: 3
+  num_classes: 3
+  ignore_index: 255
+  activation: null
+  id2label:
+    0: "Background"
+    1: "Leachate pond"
+    2: "Waste pile"
+  label2id:
+    "Background": 0
+    "Leachate pond": 1
+    "Waste pile": 2
+  normalization:
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]

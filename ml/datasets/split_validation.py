@@ -19,7 +19,7 @@ def audit_split_leakage(
     site_sets = {s: set(df["physical_site_id"].unique()) for s, df in splits.items()}
     lid_sets = {s: set(df["landfill_id"].unique()) for s, df in splits.items()}
     dup_sets = {
-        s: {x for x in df["duplicate_group_id"].unique() if x}
+        s: {str(x) for x in df["duplicate_group_id"].dropna().unique() if str(x).strip()}
         for s, df in splits.items()
     }
 

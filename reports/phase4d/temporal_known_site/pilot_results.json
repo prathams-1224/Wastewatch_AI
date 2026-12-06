@@ -1,0 +1,135 @@
+{
+  "pilot_passed": true,
+  "gates": {
+    "1_split_integrity_passed": "PASS",
+    "2_dataset_loading_passed": "PASS",
+    "3_pretrained_encoder_loaded": "PASS",
+    "4_correct_three_class_outputs": "PASS",
+    "5_finite_losses": "PASS",
+    "6_finite_gradients": "PASS",
+    "7_model_parameters_updated": "PASS",
+    "8_checkpoint_save_restore_passed": "PASS",
+    "9_validation_evaluation_passed": "PASS",
+    "10_no_cuda_oom": "PASS",
+    "11_no_temporal_test_image_access": "PASS"
+  },
+  "stage1_preflight": {
+    "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "split_audit_passed": true,
+    "train_samples": 5297,
+    "val_samples": 976,
+    "encoder_max_diff_vs_scratch": 15.108816,
+    "checkpoint_dir_isolated": true,
+    "no_test_imagery_loaded": true
+  },
+  "train_samples": 5297,
+  "val_samples": 976,
+  "max_weight_delta": 0.966609,
+  "checkpoint_max_abs_diff": 0.0,
+  "epoch_metrics": {
+    "epoch": 0,
+    "global_step": 332,
+    "train_loss": 0.679472,
+    "val_loss": 0.184903,
+    "val_foreground_miou": 0.397193,
+    "val_background_iou": 0.9916885006426558,
+    "val_leachate_iou": 0.45543180405672634,
+    "val_waste_iou": 0.3389545713382763,
+    "val_leachate_precision": 0.5229501017751863,
+    "val_leachate_recall": 0.7791256124156513,
+    "val_waste_precision": 0.39128547062863406,
+    "val_waste_recall": 0.7170674145273634,
+    "encoder_lr": 3.0090361445783136e-05,
+    "decoder_lr": 0.00015045180722891564,
+    "epoch_duration_sec": 646.85,
+    "train_samples_per_sec": 9.64,
+    "peak_allocated_vram_mib": 2306.78,
+    "peak_reserved_vram_mib": 2810.0,
+    "gpu_utilization_pct": 0.0,
+    "early_stopping_counter": 0
+  },
+  "val_metrics": {
+    "overall_pixel_accuracy": 0.9917082485980967,
+    "all_class_miou": 0.5953582920125527,
+    "foreground_miou": 0.39719318769750134,
+    "per_class": {
+      "background": {
+        "support_pixels": 253943197,
+        "tp": 252264503,
+        "fp": 435575,
+        "fn": 1678694,
+        "iou": 0.9916885006426558,
+        "f1_dice": 0.9958269079955714,
+        "precision": 0.9982763163215169,
+        "recall": 0.9933894901701187
+      },
+      "leachate": {
+        "support_pixels": 331066,
+        "tp": 257942,
+        "fp": 235302,
+        "fn": 73124,
+        "iou": 0.45543180405672634,
+        "f1_dice": 0.6258373670099842,
+        "precision": 0.5229501017751863,
+        "recall": 0.7791256124156513
+      },
+      "waste": {
+        "support_pixels": 1298281,
+        "tp": 930955,
+        "fp": 1448267,
+        "fn": 367326,
+        "iou": 0.3389545713382763,
+        "f1_dice": 0.5062973436051582,
+        "precision": 0.39128547062863406,
+        "recall": 0.7170674145273634
+      }
+    },
+    "confusion_matrix": [
+      [
+        252264503,
+        235298,
+        1443396
+      ],
+      [
+        68253,
+        257942,
+        4871
+      ],
+      [
+        367322,
+        4,
+        930955
+      ]
+    ],
+    "val_loss": 0.184903,
+    "ignored_pixels": 280000,
+    "background_only_samples": 867,
+    "background_only_fp_pixels": 995280,
+    "per_group_foreground_miou": {
+      "LKG_0097": 0.3531896172459305,
+      "LKG_0083": 0.7899235372209856,
+      "LKG_0084": null,
+      "LKG_0048": 0.5195671046742338,
+      "LKG_0075": 0.6458221490126154,
+      "LKG_0001": 0.13227982006103467,
+      "LKG_0113": 0.09070055157482344,
+      "LKG_0006": 0.0,
+      "LKG_0103": 0.6147643360724848,
+      "LKG_0004": 0.1570247193062231,
+      "LKG_0003": 0.12400719982432022,
+      "LKG_0124": null,
+      "LKG_0039": 0.5286799226303315,
+      "LKG_0026": 0.6537138595455482,
+      "LKG_0065": 0.288832300737532,
+      "LKG_0085": 0.20648124896318543,
+      "LKG_0061": 0.4509578544061303,
+      "LKG_0073": 0.0,
+      "LKG_0022": 0.0
+    },
+    "per_year_foreground_miou": {
+      "2018": 0.3695068902534872,
+      "2019": 0.49604481977748704,
+      "2020": 0.20500659164990748
+    }
+  }
+}
